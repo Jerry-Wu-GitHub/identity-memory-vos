@@ -12,7 +12,7 @@
 | S1 dev（89） | 49.38 | 49.29 | **−0.09** | 51.02 | 50.24 | **−0.78** |
 
 - Small native 在 dev60 仅比 Large 低 0.59，但在拥挤 S1 dev 低 1.64。
-- 上一组 handoff 的 **Small native 官方 valid = 47.58**（Codabench）；Large+RCMS valid 为 54.33/54.35，差距 **−6.75**。
+- 第1轮 handoff 的 **Small native 官方 valid = 47.58**（Codabench）；Large+RCMS valid 为 54.33/54.35，差距 **−6.75**。
 - CIM v1 在 Small 上基本中性（dev60 −0.03、S1 −0.09），没有复现 Large 上的 dev60 +0.28；说明 CIM 的触发/门控/原型阈值是在 Large 特征上调的，不能直接迁移到 Small。
 
 ## 2. 结论与建议

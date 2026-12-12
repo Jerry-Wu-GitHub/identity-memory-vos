@@ -7,8 +7,8 @@
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | baseline（官方 Large + RCMS/MQF，o0） | **1102402** | Finished | **54.35** | 52.38 | 56.31 | 66.90 | 33.26 | 官方参考 full-433 zip；433/66,526/0 error；**本账号最佳** |
 | TrustGate（IVer-D + gate_final + 规则 0.55/0.50/0.5） | **1102394** | Finished | 54.07 | 52.11 | 56.02 | 66.41 | 32.63 | gated 包；标记 100/432；fii86rku 用官方参考 baseline（2440 帧 OOM） |
-| 上一组 CIM v1（参考） | 1099256 | Finished | 53.58 | 51.65 | 55.50 | 65.82 | 32.09 | 不在本账号 API；引用上一组 `submission_log.md` |
-| 上一组 o0（参考） | 1099071 | Finished | 54.33 | 52.36 | 56.29 | 66.51 | 32.84 | 不在本账号 API；引用上一组 `submission_log.md` |
+| 第1轮 CIM v1（参考） | 1099256 | Finished | 53.58 | 51.65 | 55.50 | 65.82 | 32.09 | 不在本账号 API；引用第1轮 `submission_log.md` |
+| 第1轮 o0（参考） | 1099071 | Finished | 54.33 | 52.36 | 56.29 | 66.51 | 32.84 | 不在本账号 API；引用第1轮 `submission_log.md` |
 
 - ZIP SHA256：
   - baseline `submission_sam21L_rcms_full433.zip`：`FDDD171D14209304D96F984F99DBAF7DE46459A4DEDF2841AD12966623FEC5A2`；

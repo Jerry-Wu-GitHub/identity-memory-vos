@@ -1,35 +1,37 @@
 # CV Group 复现仓库：CIM v1 + TrustGate v2
 
+> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）。
+
 本仓库包含复杂场景 VOS（MOSEv2）两阶段工作的代码、主要实验数据、计划与报告：
 
-- **v1（上一组）**：CIM（负证据记忆 + 竞争感知恢复），报告 `cim_memory_recovery_report.md`；
-- **v2（本阶段）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`。
+- **v1（第1轮）**：CIM（负证据记忆 + 竞争感知恢复），报告 `cim_memory_recovery_report.md`；
+- **v2（第2轮）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
 | `cim/` | 可复现代码与结果：`core/`（SAM2+RCMS+CIM+IVer）、`eval/`（官方指标）、`tools/`、`data/splits/`、`mining/`、`viz/`、`submissions/`、`docs/`、`results/` |
-| `lan/` | 上一组/本阶段主要实验数据：`dev60_results/`（dev/test/rand/formal 的逐视频 CSV/JSON）、`valid15/`、`cim_code_20261211.tar.gz`、`trustgate_v2_20261212.tar.gz` |
+| `lan/` | 第1轮/第2轮主要实验数据：`dev60_results/`（dev/test/rand/formal 的逐视频 CSV/JSON）、`valid15/`、`cim_code_20261211.tar.gz`、`trustgate_v2_20261212.tar.gz` |
 | 根目录 `.md` | 计划、报告、展示大纲、复现说明、决策日志、提交记录、任务书 |
 
 ## 计划与报告
 
 | 文件 | 内容 |
 |---|---|
-| [experiment_plan.md](./experiment_plan.md) | 上一组 CIM v1 总方案（16h） |
-| [v-cim_plan.md](./v-cim_plan.md) | 本阶段 V-CIM/TrustGate 计划（60h） |
-| [cim_memory_recovery_report.md](./cim_memory_recovery_report.md) | 上一组实验报告 v1 |
-| [trustgate_cim_v2_report.md](./trustgate_cim_v2_report.md) | 本阶段实验报告 v2（655 合并、valid 提交） |
+| [experiment_plan.md](./experiment_plan.md) | 第1轮 CIM v1 总方案（16h） |
+| [v-cim_plan.md](./v-cim_plan.md) | 第2轮 V-CIM/TrustGate 计划（60h） |
+| [cim_memory_recovery_report.md](./cim_memory_recovery_report.md) | 第1轮实验报告 v1 |
+| [trustgate_cim_v2_report.md](./trustgate_cim_v2_report.md) | 第2轮实验报告 v2（655 合并、valid 提交） |
 | [method_freeze.md](./method_freeze.md) | CIM gate2 参数、门控与消融 |
 | [method_freeze_v2.md](./method_freeze_v2.md) | TrustGate v1 冻结参数、门控规则与复现命令 |
-| [decision_log_v2.md](./decision_log_v2.md) | 本阶段决策日志 D001–D010 |
+| [decision_log_v2.md](./decision_log_v2.md) | 第2轮决策日志 D001–D010 |
 | [submission_log_v2.md](./submission_log_v2.md) | TrustGate / baseline 的 Codabench 提交 id、分数与 zip 哈希 |
 | [v2_repro.md](./v2_repro.md) | TrustGate 复现步骤、资产哈希、注意事项 |
-| [presentation_outline.md](./presentation_outline.md) | 上一组课堂展示大纲 |
-| [v2_presentation_outline.md](./v2_presentation_outline.md) | 本阶段课堂展示大纲 |
-| [task_agent_a.md](./task_agent_a.md) / [task_agent_b.md](./task_agent_b.md) / [task_agent_c.md](./task_agent_c.md) | 上一组三角色任务书 |
-| [handoff_index.md](./handoff_index.md) | 上一组 B/C 产物同步清单 |
+| [presentation_outline.md](./presentation_outline.md) | 第1轮课堂展示大纲 |
+| [v2_presentation_outline.md](./v2_presentation_outline.md) | 第2轮课堂展示大纲 |
+| [task_agent_a.md](./task_agent_a.md) / [task_agent_b.md](./task_agent_b.md) / [task_agent_c.md](./task_agent_c.md) | 第1轮三角色任务书 |
+| [handoff_index.md](./handoff_index.md) | 第1轮 B/C 产物同步清单 |
 | [small_baseline_pilot.md](./small_baseline_pilot.md) | SAM2.1-Small baseline pilot |
 | [task.md](./task.md) | 期末总任务 |
 
@@ -58,7 +60,7 @@ bash iver/run_gated.sh <SET> <cfg> <ckpt> <data_root> <videos.json> <out_dir> \
 - `cim/`、`lan/`、根目录 `.md` 为仓库内相对路径；报告中带 `/mnt/workspace/datasets`、`/mnt/workspace/models`、`/mnt/workspace/12_3_class` 的路径为**外部数据/权重**，不随仓库分发。
 - **完整数据集不提交**；大体积中间数据（如 `cim/data/iver_cache`、AMG mask/embedding、逐帧预测 PNG、valid 提交 zip）不提交，目录内 README 说明重建方式。
 - `plan_prompt.md` 不提交（已在 `.gitignore`）。
-- 上一组的前人 SAM2.1-Small handoff（`sam21_small_handoff/`）为外部归档，仓库仅保留占位说明。
+- 第1轮的前人 SAM2.1-Small handoff（`sam21_small_handoff/`）为外部归档，仓库仅保留占位说明。
 
 ## 关键结果速览
 
