@@ -1,0 +1,20 @@
+{
+  "bundle": "valid433_v3.zip",
+  "size": 76964383,
+  "dataset_key": "c636cd84-4985-48f9-9793-3cf200ab198f",
+  "response": {
+    "id": 1104039,
+    "data": "c636cd84-4985-48f9-9793-3cf200ab198f",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "valid433_v3.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-12 10:55",
+    "scores": []
+  }
+}

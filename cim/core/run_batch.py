@@ -144,6 +144,9 @@ def main():
     ap.add_argument('--vcim_anchor_add', type=float, default=0.90)
     ap.add_argument('--vcim_min_area_ratio', type=float, default=0.3)
     ap.add_argument('--vcim_max_area_ratio', type=float, default=3.0)
+    ap.add_argument('--write_gate', type=int, default=0)
+    ap.add_argument('--write_tau', type=float, default=0.5)
+    ap.add_argument('--write_min_obj', type=float, default=-0.6)
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     if args.collect and args.collect_dir:
@@ -195,6 +198,9 @@ def main():
         predictor.vcim_veto_tau = args.vcim_veto_tau
         predictor.vcim_accept_tau = args.vcim_accept_tau
         predictor.vcim_stats_only = bool(args.vcim_stats_only)
+    predictor.verimem_write_enabled = bool(args.write_gate)
+    predictor.verimem_write_tau = args.write_tau
+    predictor.verimem_write_min_obj = args.write_min_obj
     t0 = time.time()
     for i, v in enumerate(videos):
         try:

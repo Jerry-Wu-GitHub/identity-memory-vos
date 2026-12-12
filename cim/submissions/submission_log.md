@@ -61,3 +61,13 @@
 - 包位置：`cim/submissions/valid/valid_o1_cim_433.zip`。
 - 特殊处理：`fii86rku`（2440 帧）单次推理 OOM，分段（0–812/791–1603/1449–2262/2251–2439，重叠 1 帧）补齐；其余 432 个视频单次推理。
 - 首次上传 S3 写队列停滞（send-q 持续增长），杀掉重试后 26.6s 上传成功。
+
+## 第3轮 VeriMem / 官方特征 IVer 提交（2026-12-12）
+
+| # | 时间 (CST) | tag | 包名 / SHA256 | submission id | J&F_new | J | F_new | disappear | reappear | F | J&F | 备注 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 18:55 | v3_accept05 | `valid433_v3.zip` / `a9ab6d4bf4eded049ab38dabab135167bf7dd08b21a0d72a74857df1f44aa19a` | 1104039 | **54.28** | 52.32 | 56.25 | 66.33 | 32.73 | 58.80 | 55.56 | 10 视频/18 事件 veto，6 个实际切换；负结果 |
+| 2 | 19:08 | v3_control | `valid433_control.zip` / `533bb42d685d76d0cca251323bb26cce0a7404d7b78c731bc709e75185a1b465` | 1104053 | **54.40** | 52.43 | 56.36 | 66.52 | 32.93 | 58.93 | 55.68 | 同一 run，6 个切换换回 baseline；当前最佳 |
+| 3 | 19:20 | v3_accept07 | `valid433_v3_t070.zip` / `24a6fdaee20c4adbf6a78f52a31fdb6f7df0e42a71aecdba38a5cb6b50069f55` | 1104065 | **54.35** | 52.38 | 56.32 | 66.33 | 32.93 | 58.88 | 55.63 | 仅保留 j0g7w19y、m9pbo5k1 两个切换；与 baseline 持平 |
+
+结论：control 54.40 为当前最佳；v3 accept 0.5 的 6 个切换净效果约 −0.12，方法本身在 valid 上为负结果。最终提交保留 control，baseline 54.35 作为保底。

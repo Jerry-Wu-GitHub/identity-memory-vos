@@ -1358,7 +1358,34 @@ class SAM2VideoPredictor(SAM2Base):
                     f"failed: {type(exc).__name__}: {exc}",
                     flush=True,
                 )
+        current_out["_verimem_skip_write"] = bool(
+            output_dict.pop("_verimem_skip_write", False)
+        )
         return current_out, sam_outputs, high_res_features, pix_feat
+
+    def _encode_memory_in_output(
+        self,
+        current_vision_feats,
+        feat_sizes,
+        point_inputs,
+        run_mem_encoder,
+        high_res_masks,
+        object_score_logits,
+        current_out,
+    ):
+        if current_out.get("_verimem_skip_write", False):
+            current_out["maskmem_features"] = None
+            current_out["maskmem_pos_enc"] = None
+            return
+        return super()._encode_memory_in_output(
+            current_vision_feats,
+            feat_sizes,
+            point_inputs,
+            run_mem_encoder,
+            high_res_masks,
+            object_score_logits,
+            current_out,
+        )
 
     # ------------------------------------------------------------------
     # Collect mode: dump compact per-mask descriptors for verifier training.
@@ -1666,6 +1693,16 @@ class SAM2VideoPredictor(SAM2Base):
         )
         v_def = float(self._vcim_score_batch(desc_def, st, [geom], kind="default")[0])
         st["v_def"] = v_def
+        if getattr(self, "verimem_write_enabled", False):
+            skip_write = bool(
+                not is_init_cond_frame
+                and mask_inputs is None
+                and point_inputs is None
+                and area > 1e-8
+                and obj_score > float(self.verimem_write_min_obj)
+                and v_def < float(self.verimem_write_tau)
+            )
+            output_dict["_verimem_skip_write"] = skip_write
         need = v_def < float(self.vcim_tau_lo)
         if float(default_mask.sum()) == 0 and obj_score > self.cim_redetect_min_obj:
             need = True
@@ -1704,6 +1741,7 @@ class SAM2VideoPredictor(SAM2Base):
             anchor_area,
         )
         if new is not None:
+            output_dict["_verimem_skip_write"] = False
             return new
         st["logs"].append(
             {"frame": fi, "event": "recover_reject", "v_def": round(v_def, 4),

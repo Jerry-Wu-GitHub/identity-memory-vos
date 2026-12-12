@@ -18,6 +18,7 @@ cim/mining/out/*
 cim/viz/demo/*
 !cim/viz/demo/README.md
 cim/submissions/valid/*.zip
+cim/results/v3/*.zip
 **/pred_*/
 **/_cim_logs/
 **/_vcim_logs/

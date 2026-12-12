@@ -1,11 +1,12 @@
 # CV Group 复现仓库：CIM v1 + TrustGate v2
 
-> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）。
+> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）；第3轮 VeriMem/官方特征 IVer（报告 `verimem_experiment_report_v3.md`）。
 
-本仓库包含复杂场景 VOS（MOSEv2）两阶段工作的代码、主要实验数据、计划与报告：
+本仓库包含复杂场景 VOS（MOSEv2）三阶段工作的代码、主要实验数据、计划与报告：
 
 - **v1（第1轮）**：CIM（负证据记忆 + 竞争感知恢复），报告 `cim_memory_recovery_report.md`；
-- **v2（第2轮）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`。
+- **v2（第2轮）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`；
+- **v3（第3轮）**：VeriMem / 官方特征 IVer v3；valid control 54.40、v3 accept 0.5 54.28（负结果），报告 `verimem_experiment_report_v3.md`。
 
 ## 仓库结构
 
@@ -23,6 +24,8 @@
 | [v-cim_plan.md](./v-cim_plan.md) | 第2轮 V-CIM/TrustGate 计划（60h） |
 | [cim_memory_recovery_report.md](./cim_memory_recovery_report.md) | 第1轮实验报告 v1 |
 | [trustgate_cim_v2_report.md](./trustgate_cim_v2_report.md) | 第2轮实验报告 v2（655 合并、valid 提交） |
+| [verimem_plan_v3.md](./verimem_plan_v3.md) | 第3轮 VeriMem 计划（60h） |
+| [verimem_experiment_report_v3.md](./verimem_experiment_report_v3.md) | 第3轮实验报告 v3（官方特征 IVer、valid 54.40/54.28） |
 | [method_freeze.md](./method_freeze.md) | CIM gate2 参数、门控与消融 |
 | [method_freeze_v2.md](./method_freeze_v2.md) | TrustGate v1 冻结参数、门控规则与复现命令 |
 | [decision_log_v2.md](./decision_log_v2.md) | 第2轮决策日志 D001–D010 |
