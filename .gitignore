@@ -1,0 +1,27 @@
+# 任务提示文件不入库
+plan_prompt.md
+**/plan_prompt.md
+prompt/
+
+# 完整数据集 / 外部模型权重（不提交）
+datasets/
+models/
+**/sam2.1_hiera_*.pt
+**/*.pth
+
+# 大体积中间数据（目录内 README 说明重建）
+cim/data/iver_cache/*.npz
+cim/results/preds/*
+!cim/results/preds/README.md
+cim/mining/out/*
+!cim/mining/out/README.md
+cim/viz/demo/*
+!cim/viz/demo/README.md
+cim/submissions/valid/*.zip
+**/pred_*/
+**/_cim_logs/
+**/_vcim_logs/
+
+# Python 缓存
+**/__pycache__/
+*.pyc

@@ -1,0 +1,63 @@
+{
+  "new": "results/dev_b0_zs_l",
+  "history": "eval_baseline/results/video_metrics.jsonl",
+  "num_common": 188,
+  "mean_delta": 0.006750373350730542,
+  "mean_abs_delta": 0.04527229335203477,
+  "max_abs_delta": 0.6700827444465063,
+  "n_gt_005": 46,
+  "frac_gt_005": 0.24468085106382978,
+  "passed": true,
+  "worst10": [
+    {
+      "vid": "hy97dn1d",
+      "delta": -0.6700827444465063,
+      "length": 60
+    },
+    {
+      "vid": "xrmsmmku",
+      "delta": 0.3649679438756237,
+      "length": 785
+    },
+    {
+      "vid": "dnfi0g62",
+      "delta": 0.34952468043894463,
+      "length": 115
+    },
+    {
+      "vid": "d7o12qjx",
+      "delta": -0.29643682299874496,
+      "length": 109
+    },
+    {
+      "vid": "b0c5459f",
+      "delta": 0.2933011267777277,
+      "length": 65
+    },
+    {
+      "vid": "1wga7gtu",
+      "delta": -0.28766989327631454,
+      "length": 67
+    },
+    {
+      "vid": "qa91hkcn",
+      "delta": -0.282523003309858,
+      "length": 100
+    },
+    {
+      "vid": "yz331p77",
+      "delta": -0.2572086542469755,
+      "length": 95
+    },
+    {
+      "vid": "0zp43ehc",
+      "delta": -0.25229841561303556,
+      "length": 395
+    },
+    {
+      "vid": "9xt52rgc",
+      "delta": 0.24175235561373043,
+      "length": 100
+    }
+  ]
+}

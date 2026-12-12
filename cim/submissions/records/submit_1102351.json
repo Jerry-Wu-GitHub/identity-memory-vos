@@ -1,0 +1,20 @@
+{
+  "bundle": "valid_gated_trustgate.zip",
+  "size": 73442292,
+  "dataset_key": "4022e2c2-9db2-4f10-929e-f38ad7c1f15d",
+  "response": {
+    "id": 1102351,
+    "data": "4022e2c2-9db2-4f10-929e-f38ad7c1f15d",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "valid_gated_trustgate.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-11 19:45",
+    "scores": []
+  }
+}

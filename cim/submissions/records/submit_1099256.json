@@ -1,0 +1,20 @@
+{
+  "bundle": "valid_o1_cim_433.zip",
+  "size": 191636275,
+  "dataset_key": "c6848880-5a73-47dd-b588-81cc4a402417",
+  "response": {
+    "id": 1099256,
+    "data": "c6848880-5a73-47dd-b588-81cc4a402417",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "valid_o1_cim_433.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-10 22:03",
+    "scores": []
+  }
+}

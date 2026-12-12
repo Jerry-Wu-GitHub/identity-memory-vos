@@ -1,0 +1,20 @@
+{
+  "bundle": "sample_submission_mosev2_valid.zip",
+  "size": 70246389,
+  "dataset_key": "ff1390a3-d3a3-4405-a44d-3ffcd613b6b0",
+  "response": {
+    "id": 1098715,
+    "data": "ff1390a3-d3a3-4405-a44d-3ffcd613b6b0",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "sample_submission_mosev2_valid.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-10 15:53",
+    "scores": []
+  }
+}

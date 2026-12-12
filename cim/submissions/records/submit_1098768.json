@@ -1,0 +1,20 @@
+{
+  "bundle": "valid_mix_418teacher_15cim.zip",
+  "size": 211954422,
+  "dataset_key": "ced47d2b-c99d-4863-98e9-1031af658836",
+  "response": {
+    "id": 1098768,
+    "data": "ced47d2b-c99d-4863-98e9-1031af658836",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "valid_mix_418teacher_15cim.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-10 16:42",
+    "scores": []
+  }
+}

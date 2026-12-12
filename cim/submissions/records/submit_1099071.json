@@ -1,0 +1,20 @@
+{
+  "bundle": "valid_o0_rcms_433.zip",
+  "size": 191865989,
+  "dataset_key": "c0919cdb-78a4-4d69-8a20-21547aee9add",
+  "response": {
+    "id": 1099071,
+    "data": "c0919cdb-78a4-4d69-8a20-21547aee9add",
+    "phase": 16401,
+    "status": "Submitting",
+    "status_details": null,
+    "filename": "valid_o0_rcms_433.zip",
+    "description": "",
+    "md5": null,
+    "fact_sheet_answers": null,
+    "organization": null,
+    "queue": null,
+    "created_when": "2026-12-10 19:48",
+    "scores": []
+  }
+}

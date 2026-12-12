@@ -1,0 +1,54 @@
+{
+  "overall": {
+    "name": "verify5_script",
+    "num_videos": 5,
+    "num_objects": 6,
+    "total_frames": 47,
+    "object_level": {
+      "J": 0.5989082554425681,
+      "F_new": 0.6653724710936051,
+      "J&F_new": 0.6321403632680868,
+      "disappear_J&F_new": null,
+      "reappear_J&F_new": null,
+      "n_disappear_objs": 0,
+      "n_reappear_objs": 0,
+      "id_switch_rate": 0.16666666666666666
+    },
+    "video_level": {
+      "J&F_new": 0.673229612783499,
+      "J&F_new_median": 0.591109380627155,
+      "J&F_new_std": 0.2118839604758852,
+      "J&F_new_p10": 0.45554952078021305,
+      "J&F_new_p25": 0.49883262841399556,
+      "J&F_new_p75": 0.9231349849950149,
+      "J&F_new_p90": 0.925080166512189,
+      "win_videos_multiobj": 1,
+      "id_switch_video_rate": 1.0,
+      "id_switch_frame_rate": 0.16666666666666666
+    }
+  },
+  "s1_candidates": {
+    "name": "s1_candidates",
+    "num_videos": 0
+  },
+  "s1_dev": {
+    "name": "s1_dev",
+    "num_videos": 0
+  },
+  "s1_test": {
+    "name": "s1_test",
+    "num_videos": 0
+  },
+  "s2_dev": {
+    "name": "s2_dev",
+    "num_videos": 0
+  },
+  "s2_test": {
+    "name": "s2_test",
+    "num_videos": 0
+  },
+  "split_stats": {
+    "name": "split_stats",
+    "num_videos": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "dev_b0_zs_l",
+  "videos": 2,
+  "evaluated": 2,
+  "failed": 0,
+  "id_switch": true,
+  "pred_root": "/tmp/mose_work/preds_dev_b0",
+  "wall_seconds": 16.700178623199463,
+  "timestamp": "2026-12-11 06:40:21"
+}

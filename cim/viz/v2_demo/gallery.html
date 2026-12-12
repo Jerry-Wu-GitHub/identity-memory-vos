@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TrustGate: 让 CIM 只在需要时恢复</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#0f1115; color:#e6e6e6; font-family: system-ui, "Segoe UI", sans-serif; margin:0; }
+  header { padding:28px 6vw 10px; border-bottom:1px solid #262b36; }
+  h1 { margin:0 0 6px; font-size:28px; }
+  .sub { color:#9aa4b2; font-size:14px; }
+  main { padding:18px 6vw 50px; max-width:1400px; }
+  section { margin:28px 0; padding:20px; background:#151923; border:1px solid #262b36; border-radius:12px; }
+  h2 { margin:0 0 8px; font-size:20px; }
+  .cap { color:#aeb7c4; font-size:14px; line-height:1.6; }
+  .ok { color:#4ade80; } .bad { color:#f87171; } .warn { color:#fbbf24; }
+  img { max-width:100%; border-radius:8px; border:1px solid #2b3240; margin-top:10px; }
+  .gif { max-width:900px; }
+  table { border-collapse:collapse; width:100%; margin-top:10px; font-size:14px; }
+  th,td { border:1px solid #2b3240; padding:8px 10px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:1000px){ .grid{grid-template-columns:1fr;} }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; margin-left:8px; }
+  .tag.pass { background:#12351f; color:#7ee2a8; }
+  .tag.rej { background:#3a1a1e; color:#ff9aa2; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TrustGate：让 CIM 只在“真的失败”时恢复</h1>
+  <div class="sub">SAM2.1 + 官方 RCMS/MQF 基线 · IVer 身份校验器 + 视频级失败门控 · 2026-12-12</div>
+</header>
+<main>
+  <section>
+    <h2>一句话</h2>
+    <div class="cap">
+      逐帧身份分在极小目标/空默认上不可靠（36cc 默认 0.711 vs 正确候选 0.716）；我们改为<strong>视频级失败检测</strong>：
+      先跑基线并用 IVer 统计特征判断整条轨迹是否已灾难性失败，只有失败的视频才启用 CIM。
+      在唯一 655 个 MOSEv2 视频上：B0 67.261 / CIM v1 67.156 / <strong>TrustGate 67.318</strong>（+0.057 vs B0；+0.162 vs CIM）。
+    </div>
+  </section>
+
+  <section>
+    <h2>1. 灾难恢复（门控通过）· 36cc4055</h2>
+    <div class="cap">
+      B0 第 5–49 帧近乎全空（J&F 1.25）；门控 p=0.554 通过，CIM 在 f20 后恢复，J&F <span class="ok">16.44</span>。
+      左：GT（绿）；中：baseline（红）；右：CIM（红）。
+    </div>
+    <img src="36cc_three.png" alt="36cc three panel">
+    <div class="cap">左右对比 GIF：</div>
+    <img class="gif" src="36cc_compare.gif" alt="36cc gif">
+  </section>
+
+  <section>
+    <h2>2. 第二例灾难恢复（rand200）· 2bc0bba4</h2>
+    <div class="cap">
+      B0 从第 5 帧起 IoU≈0.02–0.05（J&F 30.04）；门控 p=0.80 通过，CIM f5–25 恢复到 0.66–0.84，随后再次丢失，
+      最终 J&F <span class="ok">50.43</span>（+20.39）。
+    </div>
+    <img src="2bc0_three.png" alt="2bc0 three panel">
+    <img class="gif" src="2bc0_compare.gif" alt="2bc0 gif">
+  </section>
+
+  <section>
+    <h2>3. CIM 的灾难误切换（门控拒绝）</h2>
+    <div class="cap">
+      <strong>qhykjzwc</strong>：CIM v1 66.28→44.72（−21.56）；门控 p=0.205 &lt; 0.55，未启用 CIM，输出保持基线 66.28。
+    </div>
+    <img src="qhykjzwc_three.png" alt="qhy three panel">
+    <div class="cap" style="margin-top:16px">
+      <strong>w17yj4f5</strong>：CIM v1 76.29→64.89（−11.39）；门控 p=0.127，未启用 CIM，保持基线。
+    </div>
+    <img src="w17yj4f5_three.png" alt="w17 three panel">
+  </section>
+
+  <section>
+    <h2>4. 门控决策表（节选）</h2>
+    <table>
+      <tr><th>视频</th><th>场景</th><th>gate p</th><th>决策</th><th>B0 J&F</th><th>CIM v1 J&F</th><th>TrustGate</th></tr>
+      <tr><td>36cc4055</td><td>越野摩托群 / 极小目标</td><td>0.554</td><td><span class="tag pass">启用</span></td><td>1.25</td><td>16.44</td><td class="ok">16.44</td></tr>
+      <tr><td>2bc0bba4</td><td>单目标 / 长期丢失</td><td>0.800</td><td><span class="tag pass">启用</span></td><td>30.04</td><td>50.43</td><td class="ok">50.43</td></tr>
+      <tr><td>f415f9ad</td><td>兔群 / 跟随错误</td><td>0.517（empty 0.98）</td><td><span class="tag pass">启用(override)</span></td><td>1.60</td><td>3.17</td><td class="ok">3.17</td></tr>
+      <tr><td>qhykjzwc</td><td>人群 / 相似干扰</td><td>0.205</td><td><span class="tag rej">拒绝</span></td><td>66.28</td><td class="bad">44.72</td><td class="ok">66.28</td></tr>
+      <tr><td>w17yj4f5</td><td>人群 / 相似干扰</td><td>0.127</td><td><span class="tag rej">拒绝</span></td><td>76.29</td><td class="bad">64.89</td><td class="ok">76.29</td></tr>
+      <tr><td>zlxq5x54</td><td>拥挤 / 相似干扰</td><td>0.123</td><td><span class="tag rej">拒绝</span></td><td>45.48</td><td class="bad">37.52</td><td class="ok">45.48</td></tr>
+      <tr><td>rt7xp2yh</td><td>拥挤 / 相似干扰</td><td>0.132</td><td><span class="tag rej">拒绝</span></td><td>46.27</td><td class="bad">39.33</td><td class="ok">46.27</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. 结果（视频级 J&amp;F %）</h2>
+    <table>
+      <tr><th>数据集</th><th>B0</th><th>CIM v1</th><th>TrustGate</th><th>Δ vs B0</th><th>Δ vs CIM</th></tr>
+      <tr><td>dev60 (60)</td><td>58.430</td><td>58.706</td><td>58.709</td><td>+0.279</td><td>+0.003</td></tr>
+      <tr><td>S1 dev (89)</td><td>51.016</td><td>50.236</td><td>51.011</td><td>−0.005</td><td>+0.775</td></tr>
+      <tr><td>S1 test (88)</td><td>54.534</td><td>54.128</td><td>54.534</td><td>0.000</td><td>+0.406</td></tr>
+      <tr><td>S2 dev/test (100/100)</td><td>72.093 / 70.723</td><td>72.017 / 70.659</td><td>72.093 / 70.727</td><td>0.000 / +0.003</td><td>+0.075 / +0.067</td></tr>
+      <tr><td>test60b (56)</td><td>62.946</td><td>62.911</td><td>62.946</td><td>0.000</td><td>+0.035</td></tr>
+      <tr><td>rand200 (200)</td><td>76.024</td><td>76.090</td><td>76.125</td><td>+0.101</td><td>+0.036</td></tr>
+      <tr><th>唯一视频合并 (655)</th><th>67.261</th><th>67.156</th><th class="ok">67.318</th><th>+0.057</th><th>+0.162</th></tr>
+    </table>
+    <div class="cap" style="margin-top:8px">bootstrap（10k，视频重采样）：Gate−CIM 95% CI [+0.062,+0.283]；Gate−B0 [−0.004,+0.147]。</div>
+    <img src="buckets.png" alt="bucket deltas">
+    <div class="cap">按基线 J&amp;F 分桶：CIM 在 [50,70) 的平均 −0.46 被门控完全消除；[0,10) 的灾难收益保留。</div>
+  </section>
+</main>
+</body>
+</html>

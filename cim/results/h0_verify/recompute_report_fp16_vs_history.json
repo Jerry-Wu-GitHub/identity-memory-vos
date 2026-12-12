@@ -1,0 +1,132 @@
+{
+  "note": "FP16 rerun of 5 videos; my metrics vs official unrounded; delta vs historical BF16 jsonl",
+  "videos": {
+    "8fa0e537": {
+      "objects": {
+        "1": {
+          "fp16_mine": {
+            "J": 0.32498365658505796,
+            "F_new": 0.5106936584332364,
+            "J&F_new": 0.41783865750914717
+          },
+          "fp16_official_unrounded": {
+            "J": 0.32498365658505796,
+            "F_new": 0.5106936584332364
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.32647100190083495,
+            "F_new": 0.5126459146703193
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.001952256237082839
+        },
+        "2": {
+          "fp16_mine": {
+            "J": 0.3884947942351249,
+            "F_new": 0.4819412932626545,
+            "J&F_new": 0.4352180437488897
+          },
+          "fp16_official_unrounded": {
+            "J": 0.3884947942351249,
+            "F_new": 0.4819412932626545
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.38839457231965174,
+            "F_new": 0.4781917201225809
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.0037495731400736254
+        }
+      }
+    },
+    "6a009e50": {
+      "objects": {
+        "1": {
+          "fp16_mine": {
+            "J": 0.9545553770320993,
+            "F_new": 0.891853378785107,
+            "J&F_new": 0.9232043779086031
+          },
+          "fp16_official_unrounded": {
+            "J": 0.9545553770320993,
+            "F_new": 0.891853378785107
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.9545938303529626,
+            "F_new": 0.8915299526392376
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.00032342614586933216
+        }
+      }
+    },
+    "ae42601c": {
+      "objects": {
+        "1": {
+          "fp16_mine": {
+            "J": 0.605109366347907,
+            "F_new": 0.5774837608277463,
+            "J&F_new": 0.5912965635878267
+          },
+          "fp16_official_unrounded": {
+            "J": 0.605109366347907,
+            "F_new": 0.5774837608277463
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.606595144141459,
+            "F_new": 0.5839346050356691
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.006450844207922746
+        }
+      }
+    },
+    "2e0967f7": {
+      "objects": {
+        "1": {
+          "fp16_mine": {
+            "J": 0.4597389472457157,
+            "F_new": 0.5398606774768265,
+            "J&F_new": 0.49979981236127113
+          },
+          "fp16_official_unrounded": {
+            "J": 0.4597389472457157,
+            "F_new": 0.5398606774768265
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.4098294114734732,
+            "F_new": 0.5293699548518405
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.0499095357722425
+        }
+      }
+    },
+    "f79c1mq4": {
+      "objects": {
+        "1": {
+          "fp16_mine": {
+            "J": 0.8606428166210132,
+            "F_new": 0.992111091759597,
+            "J&F_new": 0.9263769541903051
+          },
+          "fp16_official_unrounded": {
+            "J": 0.8606428166210132,
+            "F_new": 0.992111091759597
+          },
+          "my_vs_official_max_abs_err": 0.0,
+          "historical_bf16_jsonl": {
+            "J": 0.8610793107697785,
+            "F_new": 0.992111091759597
+          },
+          "fp16_vs_historical_max_abs_err_video": 0.00043649414876534287
+        }
+      }
+    }
+  },
+  "summary": {
+    "my_vs_official_unrounded_max_abs_err_fraction": 0.0,
+    "fp16_vs_historical_bf16_max_abs_err_fraction": 0.0499095357722425,
+    "acceptance_official_equality": "PASS"
+  }
+}

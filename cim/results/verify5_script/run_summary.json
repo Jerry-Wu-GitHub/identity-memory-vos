@@ -1,0 +1,10 @@
+{
+  "tag": "verify5_script",
+  "videos": 5,
+  "evaluated": 5,
+  "failed": 0,
+  "id_switch": true,
+  "pred_root": "/mnt/workspace/cv_group/cim/results/preds/verify5_script",
+  "wall_seconds": 1.1890838146209717,
+  "timestamp": "2026-12-10 23:51:50"
+}
