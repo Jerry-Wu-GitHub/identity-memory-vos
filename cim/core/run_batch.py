@@ -147,6 +147,21 @@ def main():
     ap.add_argument('--write_gate', type=int, default=0)
     ap.add_argument('--write_tau', type=float, default=0.5)
     ap.add_argument('--write_min_obj', type=float, default=-0.6)
+    ap.add_argument('--verimem_global', type=int, default=0)
+    ap.add_argument('--verimem_absent_n', type=int, default=3)
+    ap.add_argument('--verimem_global_stride', type=int, default=5)
+    ap.add_argument('--verimem_repair', type=int, default=1)
+    ap.add_argument('--verimem_write_absent', type=int, default=0)
+    ap.add_argument('--verimem_use_anchors', type=int, default=1)
+    ap.add_argument('--cim_raw_candidates', type=int, default=0)
+    ap.add_argument('--cim_refine_candidate', type=int, default=0)
+    ap.add_argument('--cim_template_candidate', type=int, default=0)
+    ap.add_argument('--cim_multiscale_candidate', type=int, default=0)
+    ap.add_argument('--cim_selector_json', type=str, default='')
+    ap.add_argument('--cim_selector_tau', type=float, default=0.8)
+    ap.add_argument('--cim_confirm_w', type=int, default=0)
+    ap.add_argument('--cim_confirm_gap', type=int, default=4)
+    ap.add_argument('--cim_raw_repair', type=int, default=0)
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     if args.collect and args.collect_dir:
@@ -201,6 +216,28 @@ def main():
     predictor.verimem_write_enabled = bool(args.write_gate)
     predictor.verimem_write_tau = args.write_tau
     predictor.verimem_write_min_obj = args.write_min_obj
+    predictor.verimem_global = bool(args.verimem_global)
+    predictor.verimem_absent_n = args.verimem_absent_n
+    predictor.verimem_global_stride = args.verimem_global_stride
+    predictor.verimem_repair = bool(args.verimem_repair)
+    predictor.verimem_write_absent = bool(args.verimem_write_absent)
+    predictor.verimem_use_anchors = bool(args.verimem_use_anchors)
+    predictor.cim_raw_candidates = bool(args.cim_raw_candidates)
+    predictor.cim_refine_candidate = bool(args.cim_refine_candidate)
+    predictor.cim_template_candidate = bool(args.cim_template_candidate)
+    predictor.cim_multiscale_candidate = bool(args.cim_multiscale_candidate)
+    if args.cim_selector_json:
+        import json as _json
+        _sel = _json.load(open(args.cim_selector_json))
+        predictor.cim_selector = True
+        predictor.cim_selector_mean = np.asarray(_sel["scaler_mean"], dtype=np.float32)
+        predictor.cim_selector_scale = np.asarray(_sel["scaler_scale"], dtype=np.float32)
+        predictor.cim_selector_coef = np.asarray(_sel["coef"], dtype=np.float32)
+        predictor.cim_selector_intercept = float(_sel["intercept"])
+        predictor.cim_selector_tau = float(args.cim_selector_tau)
+    predictor.cim_confirm_w = int(args.cim_confirm_w)
+    predictor.cim_confirm_gap = int(args.cim_confirm_gap)
+    predictor.cim_raw_repair = bool(args.cim_raw_repair)
     t0 = time.time()
     for i, v in enumerate(videos):
         try:
@@ -208,6 +245,8 @@ def main():
             nf = run_video(predictor, v, args)
             print(f"[{i+1}/{len(videos)}] {v} frames={nf} {time.time()-t:.1f}s", flush=True)
         except Exception as e:
+            import traceback
+            traceback.print_exc()
             print(f"[{i+1}/{len(videos)}] {v} FAILED: {type(e).__name__}: {e}", flush=True)
     print(f"done in {(time.time()-t0)/60:.1f} min", flush=True)
 

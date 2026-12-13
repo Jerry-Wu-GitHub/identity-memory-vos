@@ -73,6 +73,19 @@ class SAM2VideoPredictor(SAM2Base):
         self.cim_redetect_max_neg = 0.60
         self.cim_redetect_min_obj = -0.60
         self.cim_switch_margin = 0.15
+        self.cim_raw_candidates = False
+        self.cim_refine_candidate = False
+        self.cim_template_candidate = False
+        self.cim_multiscale_candidate = False
+        self.cim_selector = False
+        self.cim_selector_mean = None
+        self.cim_selector_scale = None
+        self.cim_selector_coef = None
+        self.cim_selector_intercept = 0.0
+        self.cim_selector_tau = 0.8
+        self.cim_confirm_w = 0
+        self.cim_confirm_gap = 4
+        self.cim_raw_repair = False
         self.cim_map_neg_weight = 0.5
         self._cim_in_redetect = False
         self._cim_raw_hw = None
@@ -109,6 +122,13 @@ class SAM2VideoPredictor(SAM2Base):
         self.vcim_anchor_max = 8
         self.vcim_min_area_ratio = 0.3
         self.vcim_max_area_ratio = 3.0
+        # VeriMem-R: absence-aware global re-acquisition
+        self.verimem_global = False
+        self.verimem_absent_n = 3
+        self.verimem_global_stride = 5
+        self.verimem_repair = True
+        self.verimem_write_absent = False
+        self.verimem_use_anchors = True
         self._iverlib = None
 
     @torch.inference_mode()
@@ -1145,9 +1165,23 @@ class SAM2VideoPredictor(SAM2Base):
             neg = self._cim_l2(torch.cat(neg_list, dim=0))
         else:
             neg = feats.new_zeros(0, C)
+        pos_lvls = []
+        for f, size in zip(self._collect_vision_feats, self._collect_feat_sizes):
+            h, w = int(size[0]), int(size[1])
+            c = int(f.shape[-1])
+            fmap = f.reshape(h, w, c).permute(2, 0, 1).float()
+            m = (
+                F.interpolate(mask_inputs.float(), size=(h, w), mode="area")
+                > 0.5
+            )
+            cnt = m.float().sum((-2, -1)).clamp_min(1.0)
+            v = (fmap * m).sum((-2, -1)) / cnt
+            v = v / v.norm().clamp_min(1e-6)
+            pos_lvls.append(v)
         output_dict["_cim"] = {
             "p0": pos.clone(),
             "pos": pos,
+            "pos_lvls": pos_lvls,
             "neg": neg,
             "anchors": pos.clone() if self.cim_use_anchors else pos.new_zeros(B, 0, C),
             "logs": [],
@@ -1615,6 +1649,8 @@ class SAM2VideoPredictor(SAM2Base):
             "anchors": desc.detach().float().cpu(),
             "anchor_areas": [float(area)],
             "anchor_bboxes": [bbox],
+            "anchor_cen": cen,
+            "anchor_mask": (mask_inputs[0, 0] > 0).float().cpu(),
             "neg_protos": neg_protos,
             "logs": [],
             "trigger_count": 0,
@@ -1703,8 +1739,23 @@ class SAM2VideoPredictor(SAM2Base):
                 and v_def < float(self.verimem_write_tau)
             )
             output_dict["_verimem_skip_write"] = skip_write
+        is_empty = bool(float(default_mask.sum()) == 0.0)
+        if is_empty or obj_score <= 0:
+            st["absent_run"] = int(st.get("absent_run", 0)) + 1
+        else:
+            st["absent_run"] = 0
+        absent_trigger = int(st.get("absent_run", 0)) >= int(
+            getattr(self, "verimem_absent_n", 3)
+        )
+        global_search = bool(
+            getattr(self, "verimem_global", False) and absent_trigger
+        )
+        if getattr(self, "verimem_write_absent", False) and absent_trigger and area > 1e-8:
+            output_dict["_verimem_skip_write"] = True
         need = v_def < float(self.vcim_tau_lo)
-        if float(default_mask.sum()) == 0 and obj_score > self.cim_redetect_min_obj:
+        if is_empty and obj_score > self.cim_redetect_min_obj:
+            need = True
+        if absent_trigger:
             need = True
         st.setdefault("timeline", []).append(
             (
@@ -1722,7 +1773,12 @@ class SAM2VideoPredictor(SAM2Base):
             return sam_outputs
         if not need:
             return sam_outputs
-        if fi % max(int(self.vcim_stride), 1) != 0:
+        stride = (
+            int(getattr(self, "verimem_global_stride", 5))
+            if global_search
+            else int(self.vcim_stride)
+        )
+        if fi % max(stride, 1) != 0:
             return sam_outputs
         if int(st.get("trigger_count", 0)) >= int(self.vcim_max_trigger):
             return sam_outputs
@@ -1739,6 +1795,7 @@ class SAM2VideoPredictor(SAM2Base):
             v_def,
             prev_area,
             anchor_area,
+            global_search=global_search,
         )
         if new is not None:
             output_dict["_verimem_skip_write"] = False
@@ -1763,20 +1820,39 @@ class SAM2VideoPredictor(SAM2Base):
         v_def,
         prev_area,
         anchor_area,
+        global_search=False,
     ):
         il = self._get_iverlib()
         st = output_dict["_vcim"]
         stc = output_dict["_cim"]
         raw = self._cim_raw_hw
-        if raw is None or stc.get("pos") is None:
+        if raw is None:
             return None
         B = raw.shape[1]
         H, W = self._cim_raw_shape
         C = raw.shape[-1]
         feats = raw.permute(1, 2, 0).view(B, C, H, W)
         fn = self._cim_l2(feats)
-        pos = stc["pos"]
-        map_pos = (fn * pos[0].view(1, C, 1, 1)).sum(1)
+        anchors = st.get("anchors")
+        if (
+            global_search
+            and getattr(self, "verimem_use_anchors", True)
+            and anchors is not None
+            and anchors.numel() > 0
+        ):
+            anc16 = anchors.float().to(feats.device)
+            if anc16.shape[1] > 544:
+                anc16 = anc16[:, 288:544]
+            anc16 = self._cim_l2(anc16)
+            map_pos = (
+                fn.unsqueeze(1)
+                * anc16.view(1, anc16.shape[0], C, 1, 1)
+            ).sum(2).max(1).values
+        else:
+            if stc.get("pos") is None:
+                return None
+            pos = stc["pos"]
+            map_pos = (fn * pos[0].view(1, C, 1, 1)).sum(1)
         neg = stc.get("neg")
         if neg is not None and neg.numel() > 0:
             if neg.dim() == 2:
@@ -1785,7 +1861,9 @@ class SAM2VideoPredictor(SAM2Base):
         else:
             map_neg = torch.zeros_like(map_pos)
         cmap = map_pos - self.cim_map_neg_weight * map_neg
-        if stc.get("last_c") is not None:
+        if global_search:
+            win = torch.ones_like(cmap, dtype=torch.bool)
+        elif stc.get("last_c") is not None:
             pred = stc["last_c"] + stc.get("vel", torch.zeros_like(stc["last_c"]))
             pred[:, 0] = pred[:, 0].clamp(0, W - 1)
             pred[:, 1] = pred[:, 1].clamp(0, H - 1)
@@ -1920,6 +1998,15 @@ class SAM2VideoPredictor(SAM2Base):
                 ]
             )
             st["neg_protos"] = stc["neg"].detach().float().cpu()
+        if getattr(self, "verimem_repair", True):
+            non_cond = output_dict.get("non_cond_frame_outputs")
+            if non_cond:
+                r = int(getattr(self, "num_maskmem", 7)) * int(
+                    getattr(self, "memory_temporal_stride_for_eval", 1)
+                )
+                r = max(r, 2)
+                for t in range(int(fi) - r, int(fi) + r + 1):
+                    non_cond.pop(t, None)
         return new_outputs
 
     def _cim_update_motion(self, output_dict, sam_outputs):
@@ -2047,10 +2134,124 @@ class SAM2VideoPredictor(SAM2Base):
             )
         finally:
             self._cim_in_redetect = False
+        if getattr(self, "cim_multiscale_candidate", False):
+            S = int(self.image_size)
+            extra_lows, extra_highs, extra_ious = [], [], []
+            for lvl in [1, 0]:
+                f = self._collect_vision_feats[lvl]
+                size = self._collect_feat_sizes[lvl]
+                h, w = int(size[0]), int(size[1])
+                c = int(f.shape[-1])
+                fmap = f.reshape(h, w, B, c).permute(2, 3, 0, 1).float()
+                fn = self._cim_l2(fmap)
+                p = st["pos_lvls"][lvl].view(1, c, 1, 1)
+                cmap = (fn * p).sum(1)
+                kk = min(2, h * w)
+                topk = torch.topk(cmap.flatten(1), kk, dim=1)
+                self._cim_in_redetect = True
+                try:
+                    for q in range(kk):
+                        idx = topk.indices[:, q]
+                        py = (idx // w).float()
+                        px = (idx % w).float()
+                        coords2 = torch.stack(
+                            [(px + 0.5) * (S / float(w)), (py + 0.5) * (S / float(h))],
+                            dim=-1,
+                        )
+                        pi2 = {
+                            "point_coords": coords2.unsqueeze(1),
+                            "point_labels": torch.ones(
+                                B, 1, device=coords2.device, dtype=torch.int32
+                            ),
+                        }
+                        r2 = self._forward_sam_heads(
+                            backbone_features=pix_feat,
+                            point_inputs=pi2,
+                            mask_inputs=None,
+                            high_res_features=high_res_features,
+                            multimask_output=True,
+                        )
+                        extra_lows.append(r2[0])
+                        extra_highs.append(r2[1])
+                        extra_ious.append(r2[2])
+                finally:
+                    self._cim_in_redetect = False
+            if extra_lows:
+                re = (
+                    torch.cat([re[0]] + extra_lows, dim=1),
+                    torch.cat([re[1]] + extra_highs, dim=1),
+                    torch.cat([re[2]] + extra_ious, dim=1),
+                    re[3],
+                    re[4],
+                    re[5],
+                    re[6],
+                )
         if getattr(self, "collect_enabled", False) and getattr(self, "collect_candidates", False):
             self._collect_candidates(re, sam_outputs)
         if getattr(self, "collect_enabled", False) and getattr(self, "collect_no_switch", False):
             return sam_outputs
+        if getattr(self, "cim_template_candidate", False):
+            vst = output_dict.get("_vcim", {})
+            am = vst.get("anchor_mask")
+            if am is not None:
+                S = int(self.image_size)
+                am = am.float().to(pix_feat.device)
+                _, _, acen = self._collect_geom(am > 0)
+                cx = acen[0] * S
+                cy = acen[1] * S
+                px, py = coords[0].tolist()
+                tx = 2.0 * (px - cx) / S
+                ty = 2.0 * (py - cy) / S
+                theta = torch.tensor(
+                    [[[1.0, 0.0, tx], [0.0, 1.0, ty]]],
+                    device=am.device,
+                    dtype=torch.float32,
+                )
+                grid = F.affine_grid(theta, (1, 1, S, S), align_corners=False)
+                tmpl = (
+                    F.grid_sample(
+                        am[None, None], grid, align_corners=False, mode="bilinear"
+                    )[0, 0]
+                    > 0.5
+                )
+                r2 = self._forward_sam_heads(
+                    backbone_features=pix_feat,
+                    point_inputs=None,
+                    mask_inputs=tmpl[None, None].float(),
+                    high_res_features=high_res_features,
+                    multimask_output=False,
+                )
+                re = (
+                    torch.cat([re[0], r2[0]], dim=1),
+                    torch.cat([re[1], r2[1]], dim=1),
+                    torch.cat([re[2], r2[2]], dim=1),
+                    re[3],
+                    re[4],
+                    re[5],
+                    re[6],
+                )
+        if getattr(self, "cim_refine_candidate", False):
+            lows, highs = [], []
+            for k in range(re[1].shape[1]):
+                m = re[1][:, k].float()
+                r2 = self._forward_sam_heads(
+                    backbone_features=pix_feat,
+                    point_inputs=None,
+                    mask_inputs=m.unsqueeze(1),
+                    high_res_features=high_res_features,
+                    multimask_output=False,
+                )
+                lows.append(r2[0][:, 0])
+                highs.append(r2[1][:, 0])
+            re = (
+                torch.stack(lows, dim=1),
+                torch.stack(highs, dim=1),
+                re[2],
+                re[3],
+                re[4],
+                re[5],
+                re[6],
+            )
         re_low = re[0]
         cand = self._cim_l2(self._cim_pool(feats, re_low))
         s_pos = (cand * pos).sum(-1)
@@ -2089,6 +2290,10 @@ class SAM2VideoPredictor(SAM2Base):
         gate_b = torch.where(empty_b, obj_ok, score_default_map >= self.cim_redetect_min_md)
         gate_c = (s_neg <= self.cim_redetect_max_neg) | empty_b.view(B, 1)
         valid = valid & gate_b.view(B, 1) & gate_c
+        if getattr(self, "cim_raw_candidates", False):
+            # Candidate-proposal mode: bypass area/negative/motion gates and let
+            # the verifier decide. Keep only the object-presence gate.
+            valid = gate_b.view(B, 1)
         re_scores = re_scores.masked_fill(~valid, -1e4)
         best = torch.argmax(re_scores, dim=-1)
         st["redetect_count"] = int(st.get("redetect_count", 0)) + 1
@@ -2105,6 +2310,7 @@ class SAM2VideoPredictor(SAM2Base):
         switch_gain = float(re_scores[0, best[0]] - d_score[0])
         v_def = None
         v_cand = None
+        sel_score = None
         veto = False
         would_switch = switch_gain > float(self.cim_switch_margin)
         want_veto = bool(
@@ -2112,11 +2318,116 @@ class SAM2VideoPredictor(SAM2Base):
             and getattr(self, "vcim_veto", False)
             and would_switch
         )
+        raw_switch = bool(getattr(self, "cim_raw_candidates", False))
         want_accept = bool(
             getattr(self, "vcim_enabled", False)
             and float(getattr(self, "vcim_accept_tau", -1.0)) >= 0
-            and would_switch
+            and (would_switch or raw_switch)
         )
+        if (
+            getattr(self, "cim_selector", False)
+            and want_accept
+            and "_vcim" in output_dict
+        ):
+            try:
+                il = self._get_iverlib()
+                st_v = output_dict["_vcim"]
+                anchor_area_v = (
+                    float(np.mean(st_v["anchor_areas"]))
+                    if st_v["anchor_areas"]
+                    else 0.0
+                )
+                anchor_desc = st_v["anchors"][0].float().cpu().numpy()
+                ac = np.asarray(
+                    st_v.get("anchor_cen", [0.5, 0.5]), dtype=np.float32
+                )
+                negp = st_v.get("neg_protos")
+                neg_np = (
+                    negp.numpy()
+                    if negp is not None and negp.numel() > 0
+                    else None
+                )
+                N = int(re[1].shape[1])
+                masks_all = re[1][0].float() > 0
+                descs_all = self._collect_descriptors(
+                    self._collect_vision_feats,
+                    self._collect_feat_sizes,
+                    masks_all.unsqueeze(1).float(),
+                )
+                geoms_all = []
+                areas_all = []
+                bboxes_all = []
+                cens_all = []
+                for kk in range(N):
+                    a, bb, cc = self._collect_geom(masks_all[kk])
+                    areas_all.append(a)
+                    bboxes_all.append(bb)
+                    cens_all.append(cc)
+                    geoms_all.append(
+                        il.make_geom(
+                            a,
+                            anchor_area_v,
+                            bb,
+                            cc,
+                            float(sam_outputs[6].max()),
+                            float(re[2][0, kk]),
+                        )
+                    )
+                v_all = self._vcim_score_batch(
+                    descs_all, st_v, geoms_all, kind="candidate"
+                )
+                sel_all = []
+                for kk in range(N):
+                    dn = descs_all[kk].detach().float().cpu().numpy().reshape(-1)
+                    p0 = float(il.block_cosine(dn, anchor_desc))
+                    neg_max = float(il.neg_features(dn, anchor_desc, neg_np)[0])
+                    rr = float(areas_all[kk] / max(anchor_area_v, 1e-8))
+                    lr = float(np.log(max(rr, 1e-8)))
+                    bw = float(bboxes_all[kk][2] - bboxes_all[kk][0])
+                    bh = float(bboxes_all[kk][3] - bboxes_all[kk][1])
+                    dist = float(
+                        np.sqrt(
+                            (cens_all[kk][0] - ac[0]) ** 2
+                            + (cens_all[kk][1] - ac[1]) ** 2
+                        )
+                    )
+                    ff = np.array(
+                        [
+                            float(v_all[kk]),
+                            lr,
+                            abs(lr),
+                            float(np.log10(max(areas_all[kk], 1e-8))),
+                            float(sam_outputs[6].max()),
+                            float(re[2][0, kk]),
+                            p0,
+                            neg_max,
+                            float(np.log(max(bw, 1e-8))),
+                            float(np.log(max(bh, 1e-8))),
+                            dist,
+                        ],
+                        dtype=np.float32,
+                    )
+                    z = (ff - self.cim_selector_mean) / self.cim_selector_scale
+                    sel_all.append(
+                        float(
+                            1.0
+                            / (
+                                1.0
+                                + np.exp(
+                                    -(float(z @ self.cim_selector_coef)
+                                      + self.cim_selector_intercept)
+                                )
+                            )
+                        )
+                    )
+                bi = int(np.argmax(np.asarray(sel_all)))
+                best = torch.tensor([bi], device=re_scores.device, dtype=torch.long)
+                switch_gain = float(re_scores[0, bi] - d_score[0])
+            except Exception as exc:
+                print(
+                    f"[cim-selector] failed: {type(exc).__name__}: {exc}",
+                    flush=True,
+                )
         if (want_veto or want_accept) and "_vcim" in output_dict:
             try:
                 il = self._get_iverlib()
@@ -2168,6 +2479,92 @@ class SAM2VideoPredictor(SAM2Base):
                     )
                     if v_cand < float(self.vcim_accept_tau):
                         veto = True
+                    if getattr(self, "cim_selector", False):
+                        anchor_desc = st_v["anchors"][0].float().cpu().numpy()
+                        ac = np.asarray(
+                            st_v.get("anchor_cen", [0.5, 0.5]), dtype=np.float32
+                        )
+                        negp = st_v.get("neg_protos")
+                        neg_np = (
+                            negp.numpy()
+                            if negp is not None and negp.numel() > 0
+                            else None
+                        )
+                        desc_np = (
+                            desc_c.detach().float().cpu().numpy().reshape(-1)
+                        )
+                        p0 = float(il.block_cosine(desc_np, anchor_desc))
+                        neg_max = float(
+                            il.neg_features(desc_np, anchor_desc, neg_np)[0]
+                        )
+                        sel_ratio = float(area_c / max(anchor_area_v, 1e-8))
+                        lr = float(np.log(max(sel_ratio, 1e-8)))
+                        bw = float(bbox_c[2] - bbox_c[0])
+                        bh = float(bbox_c[3] - bbox_c[1])
+                        dist = float(
+                            np.sqrt((cen_c[0] - ac[0]) ** 2 + (cen_c[1] - ac[1]) ** 2)
+                        )
+                        ff = np.array(
+                            [
+                                v_cand,
+                                lr,
+                                abs(lr),
+                                float(np.log10(max(area_c, 1e-8))),
+                                float(sam_outputs[6].max()),
+                                float(re[2][0, best[0]]),
+                                p0,
+                                neg_max,
+                                float(np.log(max(bw, 1e-8))),
+                                float(np.log(max(bh, 1e-8))),
+                                dist,
+                            ],
+                            dtype=np.float32,
+                        )
+                        z = (ff - self.cim_selector_mean) / self.cim_selector_scale
+                        sel_score = float(
+                            1.0
+                            / (
+                                1.0
+                                + np.exp(
+                                    -(float(z @ self.cim_selector_coef)
+                                      + self.cim_selector_intercept)
+                                )
+                            )
+                        )
+                        veto = sel_score < float(self.cim_selector_tau)
+                    if not veto and int(getattr(self, "cim_confirm_w", 0)) > 1:
+                        pc = st.get("pending_cand")
+                        frame_i = int(self._cim_frame_idx)
+                        gap = int(getattr(self, "cim_confirm_gap", 4))
+                        if (
+                            pc is not None
+                            and frame_i - pc["frame"] <= gap
+                            and 0.5 <= area_c / max(pc["area"], 1e-8) <= 2.0
+                            and float(
+                                np.hypot(
+                                    cen_c[0] - pc["cen"][0],
+                                    cen_c[1] - pc["cen"][1],
+                                )
+                            )
+                            <= 0.2
+                        ):
+                            pc["count"] = int(pc["count"]) + 1
+                            pc["frame"] = frame_i
+                            pc["area"] = area_c
+                            pc["cen"] = (cen_c[0], cen_c[1])
+                            st["pending_cand"] = pc
+                            if int(pc["count"]) < int(self.cim_confirm_w):
+                                veto = True
+                            else:
+                                st["pending_cand"] = None
+                        else:
+                            st["pending_cand"] = {
+                                "frame": frame_i,
+                                "count": 1,
+                                "area": area_c,
+                                "cen": (cen_c[0], cen_c[1]),
+                            }
+                            veto = True
             except Exception as exc:
                 print(
                     f"[vcim-veto] frame {self._cim_frame_idx} failed: "
@@ -2184,6 +2581,7 @@ class SAM2VideoPredictor(SAM2Base):
                 "accept": bool(would_switch),
                 "v_def": None if v_def is None else round(v_def, 4),
                 "v_cand": None if v_cand is None else round(v_cand, 4),
+                "sel_score": None if sel_score is None else round(sel_score, 4),
                 "veto": bool(veto),
                 "map_default": round(float(score_default_map[0]), 4),
                 "map_peak": round(float(peak_val[0]), 4),
@@ -2197,7 +2595,7 @@ class SAM2VideoPredictor(SAM2Base):
                 "obj_score": round(float(sam_outputs[6].max()), 3),
             }
         )
-        if switch_gain <= float(self.cim_switch_margin):
+        if switch_gain <= float(self.cim_switch_margin) and not raw_switch:
             return sam_outputs
         if veto:
             st_v = output_dict.get("_vcim")
@@ -2210,7 +2608,7 @@ class SAM2VideoPredictor(SAM2Base):
                             else -1
                         ),
                         "event": "veto",
-                        "v_def": round(float(v_def), 4),
+                        "v_def": None if v_def is None else round(float(v_def), 4),
                     }
                 )
             return sam_outputs
@@ -2240,6 +2638,18 @@ class SAM2VideoPredictor(SAM2Base):
                     if st["neg"] is not None and st["neg"].numel() > 0
                     else default_feat.reshape(-1, C)
                 )[-self.cim_neg_max :]
+        if getattr(self, "cim_raw_repair", False):
+            non_cond = output_dict.get("non_cond_frame_outputs")
+            if non_cond:
+                rr = int(getattr(self, "num_maskmem", 7)) * int(
+                    getattr(self, "memory_temporal_stride_for_eval", 1)
+                )
+                rr = max(rr, 2)
+                fi = int(
+                    self._cim_frame_idx if self._cim_frame_idx is not None else -1
+                )
+                for t in range(fi - rr, fi + rr + 1):
+                    non_cond.pop(t, None)
         return new_outputs
 
 

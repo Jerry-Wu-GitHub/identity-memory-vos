@@ -1,0 +1,9 @@
+{
+ "total_candidates": 17913,
+ "correct": 632,
+ "base_rate": 0.035281639033104446,
+ "trigger_groups": 5971,
+ "any_correct": 369,
+ "any_rate": 0.06179869368614972,
+ "videos_with_candidates": 99
+}

@@ -1,18 +1,19 @@
-# CV Group 复现仓库：CIM v1 + TrustGate v2
+# CV Group 复现仓库：CIM v1 + TrustGate v2 + VeriMem-R v4
 
-> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）；第3轮 VeriMem/官方特征 IVer（报告 `verimem_experiment_report_v3.md`）。
+> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）；第3轮 VeriMem/官方特征 IVer（报告 `verimem_experiment_report_v3.md`）；第4轮 VeriMem-R（长期消失/重现诊断，报告 `round4_research_report.md`，负结果）。
 
-本仓库包含复杂场景 VOS（MOSEv2）三阶段工作的代码、主要实验数据、计划与报告：
+本仓库包含复杂场景 VOS（MOSEv2）四阶段工作的代码、主要实验数据、计划与报告：
 
 - **v1（第1轮）**：CIM（负证据记忆 + 竞争感知恢复），报告 `cim_memory_recovery_report.md`；
 - **v2（第2轮）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`；
-- **v3（第3轮）**：VeriMem / 官方特征 IVer v3；valid control 54.40、v3 accept 0.5 54.28（负结果），报告 `verimem_experiment_report_v3.md`。
+- **v3（第3轮）**：VeriMem / 官方特征 IVer v3；valid control 54.40、v3 accept 0.5 54.28（负结果），报告 `verimem_experiment_report_v3.md`；
+- **v4（第4轮）**：VeriMem-R（多尺度候选 + selector + W=3 + per-object 修复）；S2 dev 可部署 A6 71.60 vs B0 72.09（−0.49），oracle 82.64（+10.55）；不提交 valid，报告 `round4_research_report.md`。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
-| `cim/` | 可复现代码与结果：`core/`（SAM2+RCMS+CIM+IVer）、`eval/`（官方指标）、`tools/`、`data/splits/`、`mining/`、`viz/`、`submissions/`、`docs/`、`results/` |
+| `cim/` | 可复现代码与结果：`core/`（SAM2+RCMS+CIM+IVer）、`experiments/v4/`（第4轮诊断/消融脚本）、`eval/`（官方指标）、`tools/`、`data/splits/`、`mining/`、`viz/`、`submissions/`、`docs/`、`results/` |
 | `lan/` | 第1轮/第2轮主要实验数据：`dev60_results/`（dev/test/rand/formal 的逐视频 CSV/JSON）、`valid15/`、`cim_code_20261211.tar.gz`、`trustgate_v2_20261212.tar.gz` |
 | 根目录 `.md` | 计划、报告、展示大纲、复现说明、决策日志、提交记录、任务书 |
 
@@ -26,6 +27,12 @@
 | [trustgate_cim_v2_report.md](./trustgate_cim_v2_report.md) | 第2轮实验报告 v2（655 合并、valid 提交） |
 | [verimem_plan_v3.md](./verimem_plan_v3.md) | 第3轮 VeriMem 计划（60h） |
 | [verimem_experiment_report_v3.md](./verimem_experiment_report_v3.md) | 第3轮实验报告 v3（官方特征 IVer、valid 54.40/54.28） |
+| [verimem_plan_v4.md](./verimem_plan_v4.md) | 第4轮 VeriMem-R 计划（60h） |
+| [round4_research_report.md](./round4_research_report.md) | 第4轮研究报告（Oracle 上限、候选瓶颈、负结果） |
+| [round4_experiment_log.md](./round4_experiment_log.md) | 第4轮逐项实验记录（D1–D5、A3–A9、bootstrap） |
+| [decision_log_v4.md](./decision_log_v4.md) | 第4轮决策日志 D001–D012 |
+| [method_freeze_v4.md](./method_freeze_v4.md) | 第4轮方法冻结（诊断性，不用于 valid） |
+| [v4_repro.md](./v4_repro.md) | 第4轮复现步骤、资产与结果路径 |
 | [method_freeze.md](./method_freeze.md) | CIM gate2 参数、门控与消融 |
 | [method_freeze_v2.md](./method_freeze_v2.md) | TrustGate v1 冻结参数、门控规则与复现命令 |
 | [decision_log_v2.md](./decision_log_v2.md) | 第2轮决策日志 D001–D010 |
@@ -75,3 +82,5 @@ bash iver/run_gated.sh <SET> <cfg> <ckpt> <data_root> <videos.json> <out_dir> \
 | rand200 | 76.024 | 76.090 | **76.125** |
 | 唯一 655 | 67.261 | 67.156 | **67.318** |
 | valid 433（官方） | **54.35（最佳）** | 53.58（v1 参考） | 54.07 |
+
+第4轮（S2 dev 开发结果，非 test/valid）：Oracle per-object **82.64（+10.55）**；可部署 A6（多尺度+selector+W=3）**71.60（−0.49）**；A7 +repair **71.08（−1.01）**；保守 V-CIM 0 切换（72.09）。最佳 valid 仍为 control **54.40（1104053）**。

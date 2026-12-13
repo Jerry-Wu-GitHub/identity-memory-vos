@@ -1,0 +1,610 @@
+{
+ "total_candidates": 89565,
+ "correct": 3421,
+ "base_rate": 0.03819572377602858,
+ "trigger_groups": 5971,
+ "any_correct": 687,
+ "any_rate": 0.11505610450510802,
+ "per_video": {
+  "0zp43ehc": {
+   "candidates": 1545,
+   "correct": 72,
+   "groups": 103,
+   "any_correct": 29
+  },
+  "100edaef": {
+   "candidates": 255,
+   "correct": 33,
+   "groups": 17,
+   "any_correct": 5
+  },
+  "1js65mqx": {
+   "candidates": 585,
+   "correct": 9,
+   "groups": 39,
+   "any_correct": 4
+  },
+  "1wga7gtu": {
+   "candidates": 465,
+   "correct": 0,
+   "groups": 31,
+   "any_correct": 0
+  },
+  "1yywsruc": {
+   "candidates": 180,
+   "correct": 0,
+   "groups": 12,
+   "any_correct": 0
+  },
+  "2b0e34d3": {
+   "candidates": 450,
+   "correct": 35,
+   "groups": 30,
+   "any_correct": 11
+  },
+  "2efd5e50": {
+   "candidates": 285,
+   "correct": 0,
+   "groups": 19,
+   "any_correct": 0
+  },
+  "31rry8ca": {
+   "candidates": 600,
+   "correct": 8,
+   "groups": 40,
+   "any_correct": 4
+  },
+  "3ff48b8b": {
+   "candidates": 165,
+   "correct": 27,
+   "groups": 11,
+   "any_correct": 9
+  },
+  "3iu5qznd": {
+   "candidates": 15735,
+   "correct": 2,
+   "groups": 1049,
+   "any_correct": 2
+  },
+  "3k6x255n": {
+   "candidates": 1545,
+   "correct": 56,
+   "groups": 103,
+   "any_correct": 23
+  },
+  "3up9ulso": {
+   "candidates": 1740,
+   "correct": 28,
+   "groups": 116,
+   "any_correct": 6
+  },
+  "49s7f9p4": {
+   "candidates": 360,
+   "correct": 0,
+   "groups": 24,
+   "any_correct": 0
+  },
+  "4e0597a0": {
+   "candidates": 195,
+   "correct": 4,
+   "groups": 13,
+   "any_correct": 2
+  },
+  "4fvph6vi": {
+   "candidates": 420,
+   "correct": 2,
+   "groups": 28,
+   "any_correct": 2
+  },
+  "4usfhcji": {
+   "candidates": 960,
+   "correct": 268,
+   "groups": 64,
+   "any_correct": 34
+  },
+  "51befc31": {
+   "candidates": 480,
+   "correct": 88,
+   "groups": 32,
+   "any_correct": 13
+  },
+  "51vddywa": {
+   "candidates": 45,
+   "correct": 7,
+   "groups": 3,
+   "any_correct": 2
+  },
+  "5s7d1x2b": {
+   "candidates": 1020,
+   "correct": 214,
+   "groups": 68,
+   "any_correct": 40
+  },
+  "5twvf4ju": {
+   "candidates": 9930,
+   "correct": 0,
+   "groups": 662,
+   "any_correct": 0
+  },
+  "61403519": {
+   "candidates": 525,
+   "correct": 49,
+   "groups": 35,
+   "any_correct": 16
+  },
+  "61urdhg8": {
+   "candidates": 1215,
+   "correct": 1,
+   "groups": 81,
+   "any_correct": 1
+  },
+  "6da17988": {
+   "candidates": 675,
+   "correct": 76,
+   "groups": 45,
+   "any_correct": 12
+  },
+  "6q2cpioc": {
+   "candidates": 510,
+   "correct": 0,
+   "groups": 34,
+   "any_correct": 0
+  },
+  "7jwolo4g": {
+   "candidates": 1995,
+   "correct": 82,
+   "groups": 133,
+   "any_correct": 28
+  },
+  "8957514f": {
+   "candidates": 15,
+   "correct": 5,
+   "groups": 1,
+   "any_correct": 1
+  },
+  "8lgtstbu": {
+   "candidates": 405,
+   "correct": 48,
+   "groups": 27,
+   "any_correct": 5
+  },
+  "92c96c05": {
+   "candidates": 165,
+   "correct": 57,
+   "groups": 11,
+   "any_correct": 7
+  },
+  "96o1qrxy": {
+   "candidates": 930,
+   "correct": 0,
+   "groups": 62,
+   "any_correct": 0
+  },
+  "9agsjvi9": {
+   "candidates": 420,
+   "correct": 14,
+   "groups": 28,
+   "any_correct": 8
+  },
+  "9ee59f51": {
+   "candidates": 570,
+   "correct": 244,
+   "groups": 38,
+   "any_correct": 24
+  },
+  "9ib17nll": {
+   "candidates": 270,
+   "correct": 0,
+   "groups": 18,
+   "any_correct": 0
+  },
+  "9pq6rtnl": {
+   "candidates": 120,
+   "correct": 25,
+   "groups": 8,
+   "any_correct": 2
+  },
+  "9xt52rgc": {
+   "candidates": 480,
+   "correct": 82,
+   "groups": 32,
+   "any_correct": 24
+  },
+  "a0ckgxk1": {
+   "candidates": 135,
+   "correct": 0,
+   "groups": 9,
+   "any_correct": 0
+  },
+  "a5rqwkmb": {
+   "candidates": 480,
+   "correct": 33,
+   "groups": 32,
+   "any_correct": 9
+  },
+  "a92390a0": {
+   "candidates": 735,
+   "correct": 321,
+   "groups": 49,
+   "any_correct": 42
+  },
+  "ab0646a9": {
+   "candidates": 435,
+   "correct": 53,
+   "groups": 29,
+   "any_correct": 15
+  },
+  "acec8407": {
+   "candidates": 15,
+   "correct": 0,
+   "groups": 1,
+   "any_correct": 0
+  },
+  "b0c5459f": {
+   "candidates": 195,
+   "correct": 40,
+   "groups": 13,
+   "any_correct": 7
+  },
+  "b1sdh8l4": {
+   "candidates": 540,
+   "correct": 0,
+   "groups": 36,
+   "any_correct": 0
+  },
+  "bg6d6s7x": {
+   "candidates": 195,
+   "correct": 4,
+   "groups": 13,
+   "any_correct": 2
+  },
+  "bhgb8g74": {
+   "candidates": 300,
+   "correct": 15,
+   "groups": 20,
+   "any_correct": 5
+  },
+  "bs682lah": {
+   "candidates": 900,
+   "correct": 7,
+   "groups": 60,
+   "any_correct": 1
+  },
+  "byuenv6o": {
+   "candidates": 90,
+   "correct": 11,
+   "groups": 6,
+   "any_correct": 1
+  },
+  "ceaa6c65": {
+   "candidates": 135,
+   "correct": 68,
+   "groups": 9,
+   "any_correct": 6
+  },
+  "cwh5qcyn": {
+   "candidates": 240,
+   "correct": 22,
+   "groups": 16,
+   "any_correct": 3
+  },
+  "czo7tdq5": {
+   "candidates": 495,
+   "correct": 28,
+   "groups": 33,
+   "any_correct": 12
+  },
+  "d7o12qjx": {
+   "candidates": 30,
+   "correct": 13,
+   "groups": 2,
+   "any_correct": 2
+  },
+  "dafeb75e": {
+   "candidates": 525,
+   "correct": 150,
+   "groups": 35,
+   "any_correct": 18
+  },
+  "dnfi0g62": {
+   "candidates": 600,
+   "correct": 1,
+   "groups": 40,
+   "any_correct": 1
+  },
+  "e3dcd186": {
+   "candidates": 690,
+   "correct": 128,
+   "groups": 46,
+   "any_correct": 15
+  },
+  "e9a54oiz": {
+   "candidates": 180,
+   "correct": 8,
+   "groups": 12,
+   "any_correct": 3
+  },
+  "ek2kew2p": {
+   "candidates": 585,
+   "correct": 0,
+   "groups": 39,
+   "any_correct": 0
+  },
+  "enkl9n8w": {
+   "candidates": 30,
+   "correct": 0,
+   "groups": 2,
+   "any_correct": 0
+  },
+  "f8um7pna": {
+   "candidates": 120,
+   "correct": 10,
+   "groups": 8,
+   "any_correct": 4
+  },
+  "flg5ike4": {
+   "candidates": 195,
+   "correct": 0,
+   "groups": 13,
+   "any_correct": 0
+  },
+  "fom0ccgy": {
+   "candidates": 1815,
+   "correct": 5,
+   "groups": 121,
+   "any_correct": 1
+  },
+  "fyks4lii": {
+   "candidates": 330,
+   "correct": 0,
+   "groups": 22,
+   "any_correct": 0
+  },
+  "g4zcpt2m": {
+   "candidates": 420,
+   "correct": 44,
+   "groups": 28,
+   "any_correct": 8
+  },
+  "gdl8kjyo": {
+   "candidates": 420,
+   "correct": 1,
+   "groups": 28,
+   "any_correct": 1
+  },
+  "gt94v9yu": {
+   "candidates": 105,
+   "correct": 6,
+   "groups": 7,
+   "any_correct": 1
+  },
+  "gvnh18z0": {
+   "candidates": 225,
+   "correct": 6,
+   "groups": 15,
+   "any_correct": 1
+  },
+  "h1tjut91": {
+   "candidates": 255,
+   "correct": 46,
+   "groups": 17,
+   "any_correct": 10
+  },
+  "hpo05a0c": {
+   "candidates": 855,
+   "correct": 0,
+   "groups": 57,
+   "any_correct": 0
+  },
+  "hy97dn1d": {
+   "candidates": 285,
+   "correct": 5,
+   "groups": 19,
+   "any_correct": 3
+  },
+  "j078hhqm": {
+   "candidates": 315,
+   "correct": 0,
+   "groups": 21,
+   "any_correct": 0
+  },
+  "j10o202t": {
+   "candidates": 825,
+   "correct": 0,
+   "groups": 55,
+   "any_correct": 0
+  },
+  "k8w3vjn1": {
+   "candidates": 645,
+   "correct": 23,
+   "groups": 43,
+   "any_correct": 6
+  },
+  "l0ek62ei": {
+   "candidates": 210,
+   "correct": 0,
+   "groups": 14,
+   "any_correct": 0
+  },
+  "m98296ym": {
+   "candidates": 60,
+   "correct": 1,
+   "groups": 4,
+   "any_correct": 1
+  },
+  "ndf15798": {
+   "candidates": 15,
+   "correct": 0,
+   "groups": 1,
+   "any_correct": 0
+  },
+  "nf50dpfc": {
+   "candidates": 135,
+   "correct": 2,
+   "groups": 9,
+   "any_correct": 2
+  },
+  "ngkben3u": {
+   "candidates": 0,
+   "correct": 0,
+   "groups": 0,
+   "any_correct": 0
+  },
+  "nl2b6svx": {
+   "candidates": 435,
+   "correct": 0,
+   "groups": 29,
+   "any_correct": 0
+  },
+  "ntx3bu3p": {
+   "candidates": 900,
+   "correct": 121,
+   "groups": 60,
+   "any_correct": 20
+  },
+  "o3g4vx0q": {
+   "candidates": 180,
+   "correct": 0,
+   "groups": 12,
+   "any_correct": 0
+  },
+  "o5w9z7uf": {
+   "candidates": 525,
+   "correct": 62,
+   "groups": 35,
+   "any_correct": 6
+  },
+  "o6kep10w": {
+   "candidates": 60,
+   "correct": 0,
+   "groups": 4,
+   "any_correct": 0
+  },
+  "ooalvn2v": {
+   "candidates": 690,
+   "correct": 31,
+   "groups": 46,
+   "any_correct": 9
+  },
+  "qa91hkcn": {
+   "candidates": 480,
+   "correct": 10,
+   "groups": 32,
+   "any_correct": 3
+  },
+  "qmn6zqgq": {
+   "candidates": 570,
+   "correct": 10,
+   "groups": 38,
+   "any_correct": 7
+  },
+  "r6u57ymk": {
+   "candidates": 495,
+   "correct": 0,
+   "groups": 33,
+   "any_correct": 0
+  },
+  "ru0qwa84": {
+   "candidates": 1230,
+   "correct": 18,
+   "groups": 82,
+   "any_correct": 12
+  },
+  "s41qtfd2": {
+   "candidates": 615,
+   "correct": 13,
+   "groups": 41,
+   "any_correct": 4
+  },
+  "ssi88irj": {
+   "candidates": 180,
+   "correct": 14,
+   "groups": 12,
+   "any_correct": 5
+  },
+  "t15hnxr3": {
+   "candidates": 1815,
+   "correct": 84,
+   "groups": 121,
+   "any_correct": 35
+  },
+  "toff20or": {
+   "candidates": 1905,
+   "correct": 154,
+   "groups": 127,
+   "any_correct": 34
+  },
+  "uggvrwfr": {
+   "candidates": 495,
+   "correct": 1,
+   "groups": 33,
+   "any_correct": 1
+  },
+  "vr10gy9y": {
+   "candidates": 240,
+   "correct": 32,
+   "groups": 16,
+   "any_correct": 8
+  },
+  "vs4399qb": {
+   "candidates": 3420,
+   "correct": 14,
+   "groups": 228,
+   "any_correct": 4
+  },
+  "vw1ncc20": {
+   "candidates": 8820,
+   "correct": 112,
+   "groups": 588,
+   "any_correct": 12
+  },
+  "w9mb9sv4": {
+   "candidates": 120,
+   "correct": 1,
+   "groups": 8,
+   "any_correct": 1
+  },
+  "xakey307": {
+   "candidates": 1455,
+   "correct": 4,
+   "groups": 97,
+   "any_correct": 3
+  },
+  "xgnhrifg": {
+   "candidates": 855,
+   "correct": 30,
+   "groups": 57,
+   "any_correct": 3
+  },
+  "xhf9p8vh": {
+   "candidates": 195,
+   "correct": 3,
+   "groups": 13,
+   "any_correct": 1
+  },
+  "xrmsmmku": {
+   "candidates": 3165,
+   "correct": 88,
+   "groups": 211,
+   "any_correct": 19
+  },
+  "xzl5r5wi": {
+   "candidates": 240,
+   "correct": 4,
+   "groups": 16,
+   "any_correct": 1
+  },
+  "zlxq5x54": {
+   "candidates": 45,
+   "correct": 15,
+   "groups": 3,
+   "any_correct": 3
+  },
+  "zpjsz5f5": {
+   "candidates": 420,
+   "correct": 13,
+   "groups": 28,
+   "any_correct": 2
+  }
+ }
+}

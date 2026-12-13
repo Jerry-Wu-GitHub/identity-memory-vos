@@ -1,0 +1,40 @@
+{
+ "total_candidates": 4845,
+ "correct": 485,
+ "base_rate": 0.1001031991744066,
+ "trigger_groups": 323,
+ "any_correct": 110,
+ "any_rate": 0.34055727554179566,
+ "per_video": {
+  "0zp43ehc": {
+   "candidates": 1545,
+   "correct": 72,
+   "groups": 103,
+   "any_correct": 29
+  },
+  "3k6x255n": {
+   "candidates": 1545,
+   "correct": 56,
+   "groups": 103,
+   "any_correct": 23
+  },
+  "5s7d1x2b": {
+   "candidates": 1020,
+   "correct": 214,
+   "groups": 68,
+   "any_correct": 40
+  },
+  "zlxq5x54": {
+   "candidates": 45,
+   "correct": 15,
+   "groups": 3,
+   "any_correct": 3
+  },
+  "e3dcd186": {
+   "candidates": 690,
+   "correct": 128,
+   "groups": 46,
+   "any_correct": 15
+  }
+ }
+}
