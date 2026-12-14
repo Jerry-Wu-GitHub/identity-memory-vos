@@ -1,8 +1,8 @@
-# CV Group 复现仓库：CIM v1 + TrustGate v2 + VeriMem-R v4 + TRACE v5 + VERITAS v6
+# CV Group 复现仓库：CIM v1 + TrustGate v2 + VeriMem-R v4 + TRACE v5 + VERITAS v6 + BRIDGE v7
 
-> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）；第3轮 VeriMem/官方特征 IVer（报告 `verimem_experiment_report_v3.md`）；第4轮 VeriMem-R（长期消失/重现诊断，报告 `round4_research_report.md`，负结果）；第5轮 TRACE/GridVer（候选生成改进 + 选择瓶颈，报告 `round5_research_report.md` / `round5_experiment_log.md`，负结果）；第6轮 VERITAS（候选生成 scale + GT-dedup 泄漏诊断 + no-GT 选择负结果，报告 `round6_research_report.md` / `round6_experiment_log.md`，负结果）。
+> 轮次：第1轮 CIM v1（报告 `cim_memory_recovery_report.md`）；第2轮 TrustGate（报告 `trustgate_cim_v2_report.md`）；第3轮 VeriMem/官方特征 IVer（报告 `verimem_experiment_report_v3.md`）；第4轮 VeriMem-R（长期消失/重现诊断，报告 `round4_research_report.md`，负结果）；第5轮 TRACE/GridVer（候选生成改进 + 选择瓶颈，报告 `round5_research_report.md` / `round5_experiment_log.md`，负结果）；第6轮 VERITAS（候选生成 scale + GT-dedup 泄漏诊断 + no-GT 选择负结果，报告 `round6_research_report.md` / `round6_experiment_log.md`，负结果）；第7轮 BRIDGE（延迟锚点 + 反向桥接诊断，报告 `round7_research_report.md` / `round7_experiment_log.md`，D2 通过、D3/D4 负结果）。
 
-本仓库包含复杂场景 VOS（MOSEv2）六轮工作的代码、主要实验数据、计划与报告：
+本仓库包含复杂场景 VOS（MOSEv2）七轮工作的代码、主要实验数据、计划与报告：
 
 - **v1（第1轮）**：CIM（负证据记忆 + 竞争感知恢复），报告 `cim_memory_recovery_report.md`；
 - **v2（第2轮）**：TrustGate（IVer 身份校验 + 视频级失败门控），报告 `trustgate_cim_v2_report.md`；
@@ -10,12 +10,13 @@
 - **v4（第4轮）**：VeriMem-R（多尺度候选 + selector + W=3 + per-object 修复）；S2 dev 可部署 A6 71.60 vs B0 72.09（−0.49），oracle 82.64（+10.55）；不提交 valid，报告 `round4_research_report.md`。
 - **v5（第5轮）**：TRACE/GridVer（事件级候选归因 + 模板/grid/ROI 候选 + GridVer 选择）；事件级候选 13.8%→困难视频约 70%，但选择 top-1 仍不足（GridVer 26%，hard5 22%）；不提交 valid，报告 `round5_research_report.md`、`round5_experiment_log.md`。
 - **v6（第6轮）**：VERITAS（batched 模板/grid/ROI 候选生成 + GT-dedup/no-GT 对照 + 事件级 metadata verifier + DINOv2 patch pilot）；no-GT 1,200 全量 340 事件 ceiling 62.6%，但 metadata verifier A→B top-1 19.4%、DINO patch 26.1%；G2 未过，不提交 valid，报告 `round6_research_report.md`、`round6_experiment_log.md`。
+- **v7（第7轮）**：BRIDGE（延迟锚点 + 反向桥接）；E1 失败事件 20 帧内恢复 37.8%（D1 通过）；延迟锚点 oracle S2 dev video J&F 72.09→77.57（+5.47）、reappear 45.74→62.59（+16.85），90 胜/8 负/2 平（D2 通过）；baseline 自锚点仅 +0.59（约 11% oracle，D3 未通过）；模板/mask prompt 提案在 117 个 weak 事件上仅 8 个 anchor IoU≥0.5（6.84%，D4 未通过）；不提交 valid，control 54.40 保持；报告 `round7_research_report.md`、`round7_experiment_log.md`。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
-| `cim/` | 可复现代码与结果：`core/`（SAM2+RCMS+CIM+IVer）、`experiments/v4/`（第4轮诊断/消融脚本）、`experiments/v5/`（第5轮候选/GridVer/DINO 脚本）、`experiments/v6/`（第6轮 batched 候选生成脚本）、`eval/`（官方指标）、`tools/`、`data/splits/`、`mining/`、`viz/`、`submissions/`、`docs/`、`results/` |
+| `cim/` | 可复现代码与结果：`core/`（SAM2+RCMS+CIM+IVer）、`experiments/v4/`（第4轮诊断/消融脚本）、`experiments/v5/`（第5轮候选/GridVer/DINO 脚本）、`experiments/v6/`（第6轮 batched 候选生成脚本）、`experiments/v7/`（第7轮延迟锚点/反向桥接/提案诊断脚本）、`eval/`（官方指标）、`tools/`、`data/splits/`、`mining/`、`viz/`、`submissions/`、`docs/`、`results/` |
 | `lan/` | 第1轮/第2轮主要实验数据：`dev60_results/`（dev/test/rand/formal 的逐视频 CSV/JSON）、`valid15/`、`cim_code_20261211.tar.gz`、`trustgate_v2_20261212.tar.gz` |
 | 根目录 `.md` | 计划、报告、展示大纲、复现说明、决策日志、提交记录、任务书 |
 
@@ -42,6 +43,12 @@
 | [decision_log_v6.md](./decision_log_v6.md) | 第6轮决策日志 D001–D008 |
 | [method_freeze_v6.md](./method_freeze_v6.md) | 第6轮方法冻结（诊断性，不用于 valid） |
 | [v6_repro.md](./v6_repro.md) | 第6轮复现步骤、脚本与资产 |
+| [verimem_plan_v7.md](./verimem_plan_v7.md) | 第7轮 BRIDGE 计划（60h；延迟锚点 + 身份条件化提案 + 双向修复） |
+| [round7_research_report.md](./round7_research_report.md) | 第7轮研究报告（延迟锚点 oracle +5.47 / reappear +16.85；自锚点/提案负结果） |
+| [round7_experiment_log.md](./round7_experiment_log.md) | 第7轮逐项实验记录（E1–E4a、D1–D4） |
+| [decision_log_v7.md](./decision_log_v7.md) | 第7轮决策日志 D001–D006 |
+| [method_freeze_v7.md](./method_freeze_v7.md) | 第7轮方法冻结（诊断性，不用于 valid） |
+| [v7_repro.md](./v7_repro.md) | 第7轮复现步骤、脚本与结果路径 |
 | [round4_research_report.md](./round4_research_report.md) | 第4轮研究报告（Oracle 上限、候选瓶颈、负结果） |
 | [round4_experiment_log.md](./round4_experiment_log.md) | 第4轮逐项实验记录（D1–D5、A3–A9、bootstrap） |
 | [decision_log_v4.md](./decision_log_v4.md) | 第4轮决策日志 D001–D012 |
@@ -102,3 +109,5 @@ bash iver/run_gated.sh <SET> <cfg> <ckpt> <data_root> <videos.json> <out_dir> \
 第5轮（事件级诊断，非 valid）：340 个 GT 重现事件上多尺度候选 ±2 帧 any-correct **13.8%**（default-failure 16.7%）；模板/grid/ROI 候选把 5 个困难视频事件级 any-correct 提到 **约 70%**；但选择仍难（单帧 cue top-1 ≤26%，GridVer val top-1 26%/top-5 73%，hard5 top-1 22%）。不提交 valid，control **54.40** 保持。
 
 第6轮（no-GT 诊断，非 valid）：batched 候选生成把单事件从 216s 降到 25–32s；no-GT 1,200 候选全量 340 事件 any-correct **62.6%**（default-failure 47.2%，hard5 65.2%）。但 GT-dedup 400 候选上的 verifier top-1 64.5% 是泄漏；迁移 no-GT hard5 仅 4.3%。no-GT 上 metadata verifier A→B top-1 **19.4%**、top-5 30.0%；DINO patch 最好 26.1%。G2 未过，不提交 valid，control **54.40** 保持。详细信息见 `round6_research_report.md`。
+
+第7轮（BRIDGE 诊断，非 valid）：E1 失败事件 20 帧内 baseline 自恢复 **37.8%**（hard5 46.7%）。E2 延迟锚点 GT oracle 在 S2 dev 上 video-level J&F **72.09→77.57（+5.47）**、reappear **45.74→62.59（+16.85）**（object-level J&F 82.07→84.90，reappear 56.01→68.05），**90 胜/8 负/2 平**，无 >2pt 跌幅。E3 baseline 自锚点仅 **+0.59**（~11% oracle），hard5 disappear −2.38。E4a 模板/mask prompt 提案在 S2 dev 117 个 weak 事件上仅 **8 个（6.84%）** anchor IoU≥0.5（oracle-best 提案 9.4–12.0%），D3/D4 未通过。按计划停止 Track A 集成/valid 提交，control **54.40** 保持。详细信息见 `round7_research_report.md`。

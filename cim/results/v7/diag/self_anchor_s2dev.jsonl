@@ -1,0 +1,340 @@
+{"vid": "0zp43ehc", "oid": 1, "rf": 29, "ta": 43, "anchor_source": "pred", "anchor_area": 0.00220583, "anchor_iou_baseline": 0.8831, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "0zp43ehc", "oid": 1, "rf": 31, "ta": 43, "anchor_source": "pred", "anchor_area": 0.00220583, "anchor_iou_baseline": 0.8831, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "0zp43ehc", "oid": 1, "rf": 56, "ta": 65, "anchor_source": "pred", "anchor_area": 0.00183594, "anchor_iou_baseline": 0.714, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "0zp43ehc", "oid": 1, "rf": 71, "ta": 88, "anchor_source": "pred", "anchor_area": 0.00211564, "anchor_iou_baseline": 0.8684, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "0zp43ehc", "oid": 1, "rf": 151, "ta": 165, "anchor_source": "pred", "anchor_area": 0.00528839, "anchor_iou_baseline": 0.9537, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "0zp43ehc", "oid": 1, "rf": 226, "ta": 227, "anchor_source": "pred", "anchor_area": 0.0102773, "anchor_iou_baseline": 0.9506, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "0zp43ehc", "oid": 1, "rf": 230, "ta": 231, "anchor_source": "pred", "anchor_area": 0.01794126, "anchor_iou_baseline": 0.9338, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "0zp43ehc", "oid": 1, "rf": 239, "ta": 251, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "0zp43ehc", "oid": 1, "rf": 241, "ta": 251, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "0zp43ehc", "oid": 1, "rf": 246, "ta": 251, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "0zp43ehc", "oid": 1, "rf": 249, "ta": 251, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "0zp43ehc", "oid": 1, "rf": 251, "ta": 251, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "100edaef", "oid": 1, "rf": 32, "ta": 37, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "1js65mqx", "oid": 1, "rf": 6, "ta": 10, "anchor_source": "pred", "anchor_area": 0.02404251, "anchor_iou_baseline": 0.9871, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "1js65mqx", "oid": 2, "rf": 7, "ta": 9, "anchor_source": "pred", "anchor_area": 0.02805405, "anchor_iou_baseline": 0.9729, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "1wga7gtu", "oid": 1, "rf": 18, "ta": 34, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "1wga7gtu", "oid": 1, "rf": 46, "ta": 47, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "1yywsruc", "oid": 1, "rf": 15, "ta": 35, "anchor_source": "pred", "anchor_area": 0.01620949, "anchor_iou_baseline": 0.9624, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "1yywsruc", "oid": 1, "rf": 25, "ta": 37, "anchor_source": "pred", "anchor_area": 0.05135368, "anchor_iou_baseline": 0.9785, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "1yywsruc", "oid": 1, "rf": 27, "ta": 37, "anchor_source": "pred", "anchor_area": 0.05135368, "anchor_iou_baseline": 0.9785, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "1yywsruc", "oid": 1, "rf": 46, "ta": 50, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "2b0e34d3", "oid": 1, "rf": 27, "ta": 44, "anchor_source": "pred", "anchor_area": 0.02356988, "anchor_iou_baseline": 0.9437, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "2b0e34d3", "oid": 2, "rf": 55, "ta": 59, "anchor_source": "pred", "anchor_area": 0.00243381, "anchor_iou_baseline": 0.8386, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "2efd5e50", "oid": 1, "rf": 72, "ta": 91, "anchor_source": "pred", "anchor_area": 0.02744426, "anchor_iou_baseline": 0.9582, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "31rry8ca", "oid": 1, "rf": 81, "ta": 83, "anchor_source": "pred", "anchor_area": 0.06671345, "anchor_iou_baseline": 0.9523, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "3ff48b8b", "oid": 1, "rf": 11, "ta": 31, "anchor_source": "pred", "anchor_area": 0.03011224, "anchor_iou_baseline": 0.976, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "3iu5qznd", "oid": 8, "rf": 76, "ta": 77, "anchor_source": "pred", "anchor_area": 0.00045766, "anchor_iou_baseline": 0.8725, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "3iu5qznd", "oid": 9, "rf": 76, "ta": 77, "anchor_source": "pred", "anchor_area": 0.00044801, "anchor_iou_baseline": 0.883, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "3iu5qznd", "oid": 10, "rf": 76, "ta": 77, "anchor_source": "pred", "anchor_area": 0.00045187, "anchor_iou_baseline": 0.8908, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "3iu5qznd", "oid": 11, "rf": 76, "ta": 76, "anchor_source": "pred", "anchor_area": 0.0002662, "anchor_iou_baseline": 0.7911, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "3iu5qznd", "oid": 12, "rf": 76, "ta": 76, "anchor_source": "pred", "anchor_area": 0.00030044, "anchor_iou_baseline": 0.8571, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "3iu5qznd", "oid": 13, "rf": 76, "ta": 76, "anchor_source": "pred", "anchor_area": 0.00028549, "anchor_iou_baseline": 0.9181, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "3k6x255n", "oid": 1, "rf": 157, "ta": 168, "anchor_source": "pred", "anchor_area": 0.0023124, "anchor_iou_baseline": 0.9003, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "3k6x255n", "oid": 1, "rf": 160, "ta": 168, "anchor_source": "pred", "anchor_area": 0.0023124, "anchor_iou_baseline": 0.9003, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "3k6x255n", "oid": 1, "rf": 164, "ta": 182, "anchor_source": "pred", "anchor_area": 0.00207658, "anchor_iou_baseline": 0.9093, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "3k6x255n", "oid": 1, "rf": 198, "ta": 206, "anchor_source": "pred", "anchor_area": 0.00181472, "anchor_iou_baseline": 0.8537, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "3k6x255n", "oid": 1, "rf": 204, "ta": 206, "anchor_source": "pred", "anchor_area": 0.00181472, "anchor_iou_baseline": 0.8537, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "3k6x255n", "oid": 1, "rf": 214, "ta": 229, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "3k6x255n", "oid": 1, "rf": 485, "ta": 486, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "3up9ulso", "oid": 1, "rf": 22, "ta": 26, "anchor_source": "pred", "anchor_area": 0.01311487, "anchor_iou_baseline": 0.9702, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "3up9ulso", "oid": 1, "rf": 24, "ta": 26, "anchor_source": "pred", "anchor_area": 0.01311487, "anchor_iou_baseline": 0.9702, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "3up9ulso", "oid": 1, "rf": 78, "ta": 94, "anchor_source": "pred", "anchor_area": 0.01233169, "anchor_iou_baseline": 0.9641, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "3up9ulso", "oid": 1, "rf": 164, "ta": 173, "anchor_source": "pred", "anchor_area": 0.01446711, "anchor_iou_baseline": 0.9804, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "3up9ulso", "oid": 1, "rf": 316, "ta": 328, "anchor_source": "pred", "anchor_area": 0.0059023, "anchor_iou_baseline": 0.9405, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "3up9ulso", "oid": 1, "rf": 481, "ta": 494, "anchor_source": "pred", "anchor_area": 0.0070544, "anchor_iou_baseline": 0.9466, "status": "repaired", "n_written": 14, "rev_len": 14}
+{"vid": "3up9ulso", "oid": 1, "rf": 493, "ta": 494, "anchor_source": "pred", "anchor_area": 0.0070544, "anchor_iou_baseline": 0.9466, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "3up9ulso", "oid": 1, "rf": 567, "ta": 581, "anchor_source": "pred", "anchor_area": 0.00645978, "anchor_iou_baseline": 0.9381, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "3up9ulso", "oid": 1, "rf": 634, "ta": 653, "anchor_source": "pred", "anchor_area": 0.00930797, "anchor_iou_baseline": 0.9497, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "3up9ulso", "oid": 1, "rf": 808, "ta": 828, "anchor_source": "pred", "anchor_area": 0.0152175, "anchor_iou_baseline": 0.9693, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "3up9ulso", "oid": 1, "rf": 863, "ta": 866, "anchor_source": "pred", "anchor_area": 0.00081645, "anchor_iou_baseline": 0.8806, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "3up9ulso", "oid": 1, "rf": 866, "ta": 866, "anchor_source": "pred", "anchor_area": 0.00081645, "anchor_iou_baseline": 0.8806, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "49s7f9p4", "oid": 1, "rf": 14, "ta": 25, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "49s7f9p4", "oid": 1, "rf": 24, "ta": 42, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "49s7f9p4", "oid": 1, "rf": 41, "ta": 53, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "4e0597a0", "oid": 2, "rf": 68, "ta": 77, "anchor_source": "pred", "anchor_area": 0.01402447, "anchor_iou_baseline": 0.6083, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "4e0597a0", "oid": 2, "rf": 74, "ta": 77, "anchor_source": "pred", "anchor_area": 0.01402447, "anchor_iou_baseline": 0.6083, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "4e0597a0", "oid": 2, "rf": 91, "ta": 96, "anchor_source": "pred", "anchor_area": 0.00692075, "anchor_iou_baseline": 0.5023, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "4e0597a0", "oid": 2, "rf": 105, "ta": 123, "anchor_source": "pred", "anchor_area": 0.0143761, "anchor_iou_baseline": 0.6932, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "4e0597a0", "oid": 2, "rf": 109, "ta": 128, "anchor_source": "pred", "anchor_area": 0.01649636, "anchor_iou_baseline": 0.7221, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "4e0597a0", "oid": 2, "rf": 148, "ta": 150, "anchor_source": "pred", "anchor_area": 0.02017857, "anchor_iou_baseline": 0.7205, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "4e0597a0", "oid": 3, "rf": 137, "ta": 155, "anchor_source": "pred", "anchor_area": 0.014736, "anchor_iou_baseline": 0.9454, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "4e0597a0", "oid": 3, "rf": 143, "ta": 163, "anchor_source": "pred", "anchor_area": 0.22589341, "anchor_iou_baseline": 0.9853, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "4e0597a0", "oid": 3, "rf": 146, "ta": 163, "anchor_source": "pred", "anchor_area": 0.22589341, "anchor_iou_baseline": 0.9853, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "4e0597a0", "oid": 3, "rf": 149, "ta": 169, "anchor_source": "pred", "anchor_area": 0.2004806, "anchor_iou_baseline": 0.9872, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "4e0597a0", "oid": 3, "rf": 155, "ta": 169, "anchor_source": "pred", "anchor_area": 0.2004806, "anchor_iou_baseline": 0.9872, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "4fvph6vi", "oid": 1, "rf": 32, "ta": 38, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "4usfhcji", "oid": 1, "rf": 10, "ta": 15, "anchor_source": "pred", "anchor_area": 0.0003207, "anchor_iou_baseline": 0.9049, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "4usfhcji", "oid": 1, "rf": 21, "ta": 32, "anchor_source": "pred", "anchor_area": 0.00043885, "anchor_iou_baseline": 0.9389, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "4usfhcji", "oid": 1, "rf": 45, "ta": 64, "anchor_source": "pred", "anchor_area": 0.00034481, "anchor_iou_baseline": 0.6871, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "4usfhcji", "oid": 1, "rf": 63, "ta": 82, "anchor_source": "pred", "anchor_area": 0.00041233, "anchor_iou_baseline": 0.8351, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "4usfhcji", "oid": 1, "rf": 69, "ta": 84, "anchor_source": "pred", "anchor_area": 0.00045718, "anchor_iou_baseline": 0.8547, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "4usfhcji", "oid": 1, "rf": 73, "ta": 84, "anchor_source": "pred", "anchor_area": 0.00045718, "anchor_iou_baseline": 0.8547, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "4usfhcji", "oid": 1, "rf": 106, "ta": 122, "anchor_source": "pred", "anchor_area": 0.00032215, "anchor_iou_baseline": 0.8955, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "4usfhcji", "oid": 1, "rf": 121, "ta": 122, "anchor_source": "pred", "anchor_area": 0.00032215, "anchor_iou_baseline": 0.8955, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "51befc31", "oid": 2, "rf": 35, "ta": 37, "anchor_source": "pred", "anchor_area": 0.00869996, "anchor_iou_baseline": 0.9027, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "51befc31", "oid": 2, "rf": 49, "ta": 56, "anchor_source": "pred", "anchor_area": 0.00422843, "anchor_iou_baseline": 0.8773, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "51befc31", "oid": 2, "rf": 51, "ta": 56, "anchor_source": "pred", "anchor_area": 0.00422843, "anchor_iou_baseline": 0.8773, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "51befc31", "oid": 2, "rf": 73, "ta": 76, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "51befc31", "oid": 2, "rf": 92, "ta": 92, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "51vddywa", "oid": 1, "rf": 30, "ta": 34, "anchor_source": "pred", "anchor_area": 0.00766155, "anchor_iou_baseline": 0.9623, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "5s7d1x2b", "oid": 1, "rf": 11, "ta": 31, "anchor_iou": 0.3388, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "61403519", "oid": 1, "rf": 63, "ta": 63, "anchor_source": "pred", "anchor_area": 0.01626569, "anchor_iou_baseline": 0.8375, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "61403519", "oid": 2, "rf": 99, "ta": 101, "anchor_source": "pred", "anchor_area": 0.0159445, "anchor_iou_baseline": 0.9295, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "61403519", "oid": 3, "rf": 46, "ta": 61, "anchor_source": "pred", "anchor_area": 0.05005308, "anchor_iou_baseline": 0.8968, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "6da17988", "oid": 5, "rf": 22, "ta": 33, "anchor_source": "pred", "anchor_area": 0.01572266, "anchor_iou_baseline": 0.9033, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "6da17988", "oid": 5, "rf": 28, "ta": 33, "anchor_source": "pred", "anchor_area": 0.01572266, "anchor_iou_baseline": 0.9033, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "6q2cpioc", "oid": 1, "rf": 9, "ta": 14, "anchor_source": "pred", "anchor_area": 0.02135368, "anchor_iou_baseline": 0.9473, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "7jwolo4g", "oid": 1, "rf": 18, "ta": 19, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "7jwolo4g", "oid": 1, "rf": 52, "ta": 72, "anchor_source": "pred", "anchor_area": 0.00210503, "anchor_iou_baseline": 0.8594, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "7jwolo4g", "oid": 1, "rf": 92, "ta": 94, "anchor_source": "pred", "anchor_area": 0.00287133, "anchor_iou_baseline": 0.8405, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "7jwolo4g", "oid": 1, "rf": 132, "ta": 138, "anchor_source": "pred", "anchor_area": 0.00108845, "anchor_iou_baseline": 0.7821, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "7jwolo4g", "oid": 1, "rf": 156, "ta": 165, "anchor_source": "pred", "anchor_area": 0.00269338, "anchor_iou_baseline": 0.8167, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "7jwolo4g", "oid": 1, "rf": 177, "ta": 194, "anchor_source": "pred", "anchor_area": 0.00840037, "anchor_iou_baseline": 0.9144, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "7jwolo4g", "oid": 1, "rf": 190, "ta": 198, "anchor_source": "pred", "anchor_area": 0.00462288, "anchor_iou_baseline": 0.9424, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "7jwolo4g", "oid": 1, "rf": 194, "ta": 198, "anchor_source": "pred", "anchor_area": 0.00462288, "anchor_iou_baseline": 0.9424, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "7jwolo4g", "oid": 1, "rf": 197, "ta": 198, "anchor_source": "pred", "anchor_area": 0.00462288, "anchor_iou_baseline": 0.9424, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "7jwolo4g", "oid": 1, "rf": 222, "ta": 242, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "8957514f", "oid": 1, "rf": 32, "ta": 52, "anchor_source": "pred", "anchor_area": 0.01755257, "anchor_iou_baseline": 0.9741, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "8lgtstbu", "oid": 1, "rf": 22, "ta": 29, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "92c96c05", "oid": 1, "rf": 66, "ta": 79, "anchor_source": "pred", "anchor_area": 0.00351436, "anchor_iou_baseline": 0.8908, "status": "repaired", "n_written": 14, "rev_len": 14}
+{"vid": "92c96c05", "oid": 1, "rf": 109, "ta": 124, "anchor_source": "pred", "anchor_area": 0.02307428, "anchor_iou_baseline": 0.955, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "92c96c05", "oid": 1, "rf": 112, "ta": 124, "anchor_source": "pred", "anchor_area": 0.02307428, "anchor_iou_baseline": 0.955, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "96o1qrxy", "oid": 1, "rf": 28, "ta": 31, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "96o1qrxy", "oid": 1, "rf": 128, "ta": 135, "anchor_source": "pred", "anchor_area": 0.00144242, "anchor_iou_baseline": 0.9349, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "9agsjvi9", "oid": 1, "rf": 14, "ta": 32, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "9agsjvi9", "oid": 1, "rf": 30, "ta": 32, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "9ee59f51", "oid": 3, "rf": 45, "ta": 53, "anchor_source": "pred", "anchor_area": 0.00160265, "anchor_iou_baseline": 0.8087, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "9ib17nll", "oid": 1, "rf": 52, "ta": 67, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "9pq6rtnl", "oid": 1, "rf": 36, "ta": 38, "anchor_source": "pred", "anchor_area": 0.01202882, "anchor_iou_baseline": 0.9426, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "9pq6rtnl", "oid": 2, "rf": 36, "ta": 48, "anchor_source": "pred", "anchor_area": 0.03114683, "anchor_iou_baseline": 0.9333, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "9pq6rtnl", "oid": 3, "rf": 36, "ta": 42, "anchor_source": "pred", "anchor_area": 0.00661493, "anchor_iou_baseline": 0.8833, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "9xt52rgc", "oid": 1, "rf": 16, "ta": 27, "anchor_source": "pred", "anchor_area": 0.01262153, "anchor_iou_baseline": 0.9452, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "a0ckgxk1", "oid": 1, "rf": 27, "ta": 35, "anchor_source": "pred", "anchor_area": 0.04268663, "anchor_iou_baseline": 0.9615, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "a0ckgxk1", "oid": 2, "rf": 27, "ta": 39, "anchor_source": "pred", "anchor_area": 0.13168077, "anchor_iou_baseline": 0.967, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "a0ckgxk1", "oid": 3, "rf": 27, "ta": 36, "anchor_source": "pred", "anchor_area": 0.02846246, "anchor_iou_baseline": 0.9422, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "a5rqwkmb", "oid": 1, "rf": 85, "ta": 86, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "a5rqwkmb", "oid": 1, "rf": 117, "ta": 124, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "a92390a0", "oid": 8, "rf": 66, "ta": 66, "anchor_source": "pred", "anchor_area": 0.00013889, "anchor_iou_baseline": 0.6667, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "ab0646a9", "oid": 1, "rf": 24, "ta": 32, "anchor_source": "pred", "anchor_area": 0.00021074, "anchor_iou_baseline": 0.6272, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "acec8407", "oid": 1, "rf": 22, "ta": 36, "anchor_source": "pred", "anchor_area": 0.05226514, "anchor_iou_baseline": 0.9415, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "b0c5459f", "oid": 1, "rf": 28, "ta": 41, "anchor_source": "pred", "anchor_area": 0.04600694, "anchor_iou_baseline": 0.9569, "status": "repaired", "n_written": 14, "rev_len": 14}
+{"vid": "b1sdh8l4", "oid": 1, "rf": 3, "ta": 4, "anchor_source": "pred", "anchor_area": 0.00483845, "anchor_iou_baseline": 0.9049, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "b1sdh8l4", "oid": 1, "rf": 24, "ta": 28, "anchor_source": "pred", "anchor_area": 0.01521412, "anchor_iou_baseline": 0.9832, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "b1sdh8l4", "oid": 1, "rf": 47, "ta": 51, "anchor_source": "pred", "anchor_area": 0.00899595, "anchor_iou_baseline": 0.9703, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "b1sdh8l4", "oid": 1, "rf": 77, "ta": 82, "anchor_source": "pred", "anchor_area": 0.00625048, "anchor_iou_baseline": 0.9545, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "b1sdh8l4", "oid": 1, "rf": 98, "ta": 103, "anchor_source": "pred", "anchor_area": 0.01306231, "anchor_iou_baseline": 0.9811, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "bg6d6s7x", "oid": 2, "rf": 29, "ta": 31, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bhgb8g74", "oid": 1, "rf": 53, "ta": 61, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 38, "ta": 50, "anchor_source": "pred", "anchor_area": 0.0008777, "anchor_iou_baseline": 0.8429, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "bs682lah", "oid": 1, "rf": 44, "ta": 62, "anchor_source": "pred", "anchor_area": 0.00134211, "anchor_iou_baseline": 0.8617, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "bs682lah", "oid": 1, "rf": 54, "ta": 62, "anchor_source": "pred", "anchor_area": 0.00134211, "anchor_iou_baseline": 0.8617, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "bs682lah", "oid": 1, "rf": 68, "ta": 69, "anchor_source": "pred", "anchor_area": 0.00091869, "anchor_iou_baseline": 0.831, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "bs682lah", "oid": 1, "rf": 96, "ta": 97, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 106, "ta": 117, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 116, "ta": 136, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 125, "ta": 142, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 132, "ta": 142, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "bs682lah", "oid": 1, "rf": 164, "ta": 164, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "byuenv6o", "oid": 1, "rf": 31, "ta": 36, "anchor_source": "pred", "anchor_area": 0.02712522, "anchor_iou_baseline": 0.9832, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "byuenv6o", "oid": 1, "rf": 42, "ta": 48, "anchor_source": "pred", "anchor_area": 0.00883322, "anchor_iou_baseline": 0.9463, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "ceaa6c65", "oid": 1, "rf": 37, "ta": 52, "anchor_source": "pred", "anchor_area": 0.00041558, "anchor_iou_baseline": 0.8706, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "ceaa6c65", "oid": 2, "rf": 16, "ta": 30, "anchor_source": "pred", "anchor_area": 0.0078559, "anchor_iou_baseline": 0.9746, "status": "repaired", "n_written": 15, "rev_len": 15}
+{"vid": "cwh5qcyn", "oid": 1, "rf": 18, "ta": 22, "anchor_source": "pred", "anchor_area": 0.0576495, "anchor_iou_baseline": 0.9891, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "cwh5qcyn", "oid": 2, "rf": 17, "ta": 35, "anchor_source": "pred", "anchor_area": 0.01127749, "anchor_iou_baseline": 0.9737, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "czo7tdq5", "oid": 1, "rf": 42, "ta": 62, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "czo7tdq5", "oid": 1, "rf": 56, "ta": 69, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "czo7tdq5", "oid": 1, "rf": 79, "ta": 80, "anchor_source": "pred", "anchor_area": 0.10439767, "anchor_iou_baseline": 0.9628, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "d7o12qjx", "oid": 1, "rf": 70, "ta": 71, "anchor_iou": 0.0519, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "dafeb75e", "oid": 1, "rf": 8, "ta": 16, "anchor_source": "pred", "anchor_area": 0.00335631, "anchor_iou_baseline": 0.9654, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "dnfi0g62", "oid": 1, "rf": 31, "ta": 38, "anchor_source": "pred", "anchor_area": 0.13245467, "anchor_iou_baseline": 0.9793, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "dnfi0g62", "oid": 1, "rf": 99, "ta": 110, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "e3dcd186", "oid": 6, "rf": 101, "ta": 107, "anchor_source": "pred", "anchor_area": 0.00513214, "anchor_iou_baseline": 0.8133, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "e3dcd186", "oid": 7, "rf": 104, "ta": 113, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "e9a54oiz", "oid": 1, "rf": 52, "ta": 59, "anchor_source": "pred", "anchor_area": 0.00040123, "anchor_iou_baseline": 0.8079, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "e9a54oiz", "oid": 1, "rf": 74, "ta": 74, "anchor_source": "pred", "anchor_area": 0.00055845, "anchor_iou_baseline": 0.5929, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "ek2kew2p", "oid": 1, "rf": 126, "ta": 136, "anchor_source": "pred", "anchor_area": 0.00250482, "anchor_iou_baseline": 0.9003, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "enkl9n8w", "oid": 1, "rf": 129, "ta": 145, "anchor_iou": 0.1041, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "f8um7pna", "oid": 1, "rf": 70, "ta": 78, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "flg5ike4", "oid": 1, "rf": 21, "ta": 36, "anchor_source": "pred", "anchor_area": 0.02979601, "anchor_iou_baseline": 0.9677, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "flg5ike4", "oid": 1, "rf": 41, "ta": 46, "anchor_source": "pred", "anchor_area": 0.03208333, "anchor_iou_baseline": 0.965, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "flg5ike4", "oid": 1, "rf": 81, "ta": 94, "anchor_source": "pred", "anchor_area": 0.02671875, "anchor_iou_baseline": 0.9674, "status": "repaired", "n_written": 14, "rev_len": 14}
+{"vid": "fom0ccgy", "oid": 1, "rf": 9, "ta": 9, "anchor_source": "pred", "anchor_area": 0.00293113, "anchor_iou_baseline": 0.7552, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "fom0ccgy", "oid": 1, "rf": 121, "ta": 129, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "fom0ccgy", "oid": 1, "rf": 124, "ta": 129, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "fom0ccgy", "oid": 1, "rf": 134, "ta": 152, "anchor_source": "pred", "anchor_area": 0.00279514, "anchor_iou_baseline": 0.8676, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "fom0ccgy", "oid": 1, "rf": 143, "ta": 152, "anchor_source": "pred", "anchor_area": 0.00279514, "anchor_iou_baseline": 0.8676, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "fom0ccgy", "oid": 1, "rf": 162, "ta": 166, "anchor_source": "pred", "anchor_area": 0.00229311, "anchor_iou_baseline": 0.8962, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "fom0ccgy", "oid": 1, "rf": 191, "ta": 191, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "fom0ccgy", "oid": 1, "rf": 253, "ta": 259, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "fom0ccgy", "oid": 1, "rf": 264, "ta": 265, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "fyks4lii", "oid": 1, "rf": 9, "ta": 17, "anchor_source": "pred", "anchor_area": 0.00813368, "anchor_iou_baseline": 0.944, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "fyks4lii", "oid": 1, "rf": 24, "ta": 37, "anchor_source": "pred", "anchor_area": 0.00911265, "anchor_iou_baseline": 0.9436, "status": "repaired", "n_written": 14, "rev_len": 14}
+{"vid": "fyks4lii", "oid": 1, "rf": 44, "ta": 63, "anchor_source": "pred", "anchor_area": 0.02450087, "anchor_iou_baseline": 0.9604, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "fyks4lii", "oid": 1, "rf": 50, "ta": 70, "anchor_source": "pred", "anchor_area": 0.01604408, "anchor_iou_baseline": 0.9716, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "fyks4lii", "oid": 1, "rf": 69, "ta": 71, "anchor_source": "pred", "anchor_area": 0.01426119, "anchor_iou_baseline": 0.9749, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "fyks4lii", "oid": 2, "rf": 6, "ta": 11, "anchor_source": "pred", "anchor_area": 0.00420573, "anchor_iou_baseline": 0.9501, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "fyks4lii", "oid": 2, "rf": 40, "ta": 42, "anchor_source": "pred", "anchor_area": 0.00196807, "anchor_iou_baseline": 0.8042, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "fyks4lii", "oid": 2, "rf": 44, "ta": 45, "anchor_source": "pred", "anchor_area": 0.00248794, "anchor_iou_baseline": 0.7079, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "fyks4lii", "oid": 3, "rf": 11, "ta": 22, "anchor_source": "pred", "anchor_area": 0.00964313, "anchor_iou_baseline": 0.9457, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "fyks4lii", "oid": 3, "rf": 27, "ta": 47, "anchor_source": "pred", "anchor_area": 0.02275752, "anchor_iou_baseline": 0.9565, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "fyks4lii", "oid": 3, "rf": 46, "ta": 58, "anchor_source": "pred", "anchor_area": 0.02568914, "anchor_iou_baseline": 0.9686, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "fyks4lii", "oid": 3, "rf": 54, "ta": 58, "anchor_source": "pred", "anchor_area": 0.02568914, "anchor_iou_baseline": 0.9686, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "fyks4lii", "oid": 3, "rf": 71, "ta": 74, "anchor_source": "pred", "anchor_area": 0.01252315, "anchor_iou_baseline": 0.9593, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "g4zcpt2m", "oid": 1, "rf": 22, "ta": 38, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "g4zcpt2m", "oid": 1, "rf": 34, "ta": 38, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "gdl8kjyo", "oid": 1, "rf": 32, "ta": 51, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "gdl8kjyo", "oid": 1, "rf": 60, "ta": 60, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "gt94v9yu", "oid": 1, "rf": 29, "ta": 38, "anchor_source": "pred", "anchor_area": 0.01782649, "anchor_iou_baseline": 0.9719, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "gt94v9yu", "oid": 1, "rf": 73, "ta": 76, "anchor_source": "pred", "anchor_area": 0.01142313, "anchor_iou_baseline": 0.9507, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "gvnh18z0", "oid": 1, "rf": 19, "ta": 36, "anchor_source": "pred", "anchor_area": 0.00433015, "anchor_iou_baseline": 0.9512, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "gvnh18z0", "oid": 1, "rf": 41, "ta": 60, "anchor_source": "pred", "anchor_area": 0.00852238, "anchor_iou_baseline": 0.9598, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "gvnh18z0", "oid": 1, "rf": 44, "ta": 62, "anchor_source": "pred", "anchor_area": 0.00855951, "anchor_iou_baseline": 0.969, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "gvnh18z0", "oid": 1, "rf": 59, "ta": 62, "anchor_source": "pred", "anchor_area": 0.00855951, "anchor_iou_baseline": 0.969, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "h1tjut91", "oid": 1, "rf": 42, "ta": 45, "anchor_source": "pred", "anchor_area": 0.01094425, "anchor_iou_baseline": 0.9596, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "h1tjut91", "oid": 1, "rf": 93, "ta": 96, "anchor_source": "pred", "anchor_area": 0.0609809, "anchor_iou_baseline": 0.9851, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "hpo05a0c", "oid": 1, "rf": 104, "ta": 108, "anchor_source": "pred", "anchor_area": 0.07150801, "anchor_iou_baseline": 0.9831, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "hpo05a0c", "oid": 1, "rf": 116, "ta": 118, "anchor_source": "pred", "anchor_area": 0.03051794, "anchor_iou_baseline": 0.9195, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "hy97dn1d", "oid": 1, "rf": 7, "ta": 7, "anchor_source": "pred", "anchor_area": 0.00361159, "anchor_iou_baseline": 0.9517, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "hy97dn1d", "oid": 1, "rf": 17, "ta": 25, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "j078hhqm", "oid": 1, "rf": 32, "ta": 44, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "j10o202t", "oid": 1, "rf": 112, "ta": 116, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "k8w3vjn1", "oid": 1, "rf": 47, "ta": 53, "anchor_source": "pred", "anchor_area": 0.02842737, "anchor_iou_baseline": 0.886, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "k8w3vjn1", "oid": 1, "rf": 86, "ta": 87, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "k8w3vjn1", "oid": 1, "rf": 114, "ta": 121, "anchor_source": "pred", "anchor_area": 0.17628279, "anchor_iou_baseline": 0.8602, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "l0ek62ei", "oid": 1, "rf": 22, "ta": 42, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "l0ek62ei", "oid": 1, "rf": 42, "ta": 46, "anchor_source": "pred", "anchor_area": 0.00154225, "anchor_iou_baseline": 0.5518, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "m98296ym", "oid": 1, "rf": 47, "ta": 52, "anchor_source": "pred", "anchor_area": 0.00268374, "anchor_iou_baseline": 0.9422, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "ndf15798", "oid": 1, "rf": 50, "ta": 60, "anchor_source": "pred", "anchor_area": 0.01062934, "anchor_iou_baseline": 0.9722, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "nf50dpfc", "oid": 1, "rf": 34, "ta": 36, "anchor_source": "pred", "anchor_area": 0.02091146, "anchor_iou_baseline": 0.965, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "nf50dpfc", "oid": 1, "rf": 100, "ta": 105, "anchor_source": "pred", "anchor_area": 0.02371528, "anchor_iou_baseline": 0.9791, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "ngkben3u", "oid": 2, "rf": 65, "ta": 76, "anchor_source": "pred", "anchor_area": 0.00153019, "anchor_iou_baseline": 0.8243, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "nl2b6svx", "oid": 1, "rf": 29, "ta": 29, "anchor_source": "pred", "anchor_area": 0.00838404, "anchor_iou_baseline": 0.9444, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "nl2b6svx", "oid": 2, "rf": 29, "ta": 48, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "nl2b6svx", "oid": 3, "rf": 29, "ta": 30, "anchor_source": "pred", "anchor_area": 0.01587577, "anchor_iou_baseline": 0.9725, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "nl2b6svx", "oid": 4, "rf": 29, "ta": 48, "anchor_source": "pred", "anchor_area": 0.01886243, "anchor_iou_baseline": 0.9626, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "ntx3bu3p", "oid": 1, "rf": 124, "ta": 144, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "o3g4vx0q", "oid": 1, "rf": 80, "ta": 99, "anchor_source": "pred", "anchor_area": 0.01620291, "anchor_iou_baseline": 0.9722, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "o3g4vx0q", "oid": 2, "rf": 80, "ta": 80, "anchor_source": "pred", "anchor_area": 0.01960684, "anchor_iou_baseline": 0.9227, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "o3g4vx0q", "oid": 3, "rf": 80, "ta": 87, "anchor_source": "pred", "anchor_area": 0.01329078, "anchor_iou_baseline": 0.9229, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "o3g4vx0q", "oid": 3, "rf": 122, "ta": 123, "anchor_source": "pred", "anchor_area": 0.00119801, "anchor_iou_baseline": 0.5185, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "o3g4vx0q", "oid": 4, "rf": 80, "ta": 96, "anchor_source": "pred", "anchor_area": 0.01370412, "anchor_iou_baseline": 0.9716, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "o3g4vx0q", "oid": 4, "rf": 117, "ta": 128, "anchor_source": "pred", "anchor_area": 0.01218175, "anchor_iou_baseline": 0.967, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "o5w9z7uf", "oid": 1, "rf": 76, "ta": 78, "anchor_source": "pred", "anchor_area": 0.01220631, "anchor_iou_baseline": 0.9498, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "o5w9z7uf", "oid": 1, "rf": 85, "ta": 91, "anchor_source": "pred", "anchor_area": 0.01178434, "anchor_iou_baseline": 0.9422, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "o6kep10w", "oid": 1, "rf": 30, "ta": 42, "anchor_source": "pred", "anchor_area": 0.06410976, "anchor_iou_baseline": 0.9642, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "o6kep10w", "oid": 2, "rf": 30, "ta": 49, "anchor_source": "pred", "anchor_area": 0.09979118, "anchor_iou_baseline": 0.8914, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "ooalvn2v", "oid": 1, "rf": 47, "ta": 49, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ooalvn2v", "oid": 1, "rf": 96, "ta": 99, "anchor_source": "pred", "anchor_area": 0.0032446, "anchor_iou_baseline": 0.8984, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "qa91hkcn", "oid": 1, "rf": 36, "ta": 37, "anchor_source": "pred", "anchor_area": 0.00129774, "anchor_iou_baseline": 0.899, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "qa91hkcn", "oid": 1, "rf": 65, "ta": 80, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "qmn6zqgq", "oid": 1, "rf": 6, "ta": 19, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "qmn6zqgq", "oid": 1, "rf": 15, "ta": 30, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "qmn6zqgq", "oid": 1, "rf": 78, "ta": 79, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "r6u57ymk", "oid": 1, "rf": 17, "ta": 20, "anchor_source": "pred", "anchor_area": 0.01904514, "anchor_iou_baseline": 0.9878, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "r6u57ymk", "oid": 1, "rf": 91, "ta": 91, "anchor_source": "pred", "anchor_area": 0.04616368, "anchor_iou_baseline": 0.9826, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "ru0qwa84", "oid": 1, "rf": 25, "ta": 30, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ru0qwa84", "oid": 1, "rf": 50, "ta": 54, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ru0qwa84", "oid": 1, "rf": 71, "ta": 77, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ru0qwa84", "oid": 2, "rf": 25, "ta": 30, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ru0qwa84", "oid": 2, "rf": 50, "ta": 55, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ru0qwa84", "oid": 2, "rf": 71, "ta": 74, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "s41qtfd2", "oid": 1, "rf": 78, "ta": 78, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "ssi88irj", "oid": 1, "rf": 53, "ta": 64, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 61, "ta": 62, "anchor_source": "pred", "anchor_area": 0.00323447, "anchor_iou_baseline": 0.9324, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "t15hnxr3", "oid": 1, "rf": 84, "ta": 96, "anchor_source": "pred", "anchor_area": 0.00884549, "anchor_iou_baseline": 0.9704, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "t15hnxr3", "oid": 1, "rf": 87, "ta": 96, "anchor_source": "pred", "anchor_area": 0.00884549, "anchor_iou_baseline": 0.9704, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "t15hnxr3", "oid": 1, "rf": 127, "ta": 139, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 238, "ta": 258, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 314, "ta": 319, "anchor_source": "pred", "anchor_area": 0.0030001, "anchor_iou_baseline": 0.9636, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "t15hnxr3", "oid": 1, "rf": 322, "ta": 338, "anchor_source": "pred", "anchor_area": 0.00344666, "anchor_iou_baseline": 0.9648, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "t15hnxr3", "oid": 1, "rf": 366, "ta": 386, "anchor_iou": 0.2978, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 385, "ta": 394, "anchor_source": "pred", "anchor_area": 0.0033425, "anchor_iou_baseline": 0.9436, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "t15hnxr3", "oid": 1, "rf": 474, "ta": 490, "anchor_source": "pred", "anchor_area": 0.0689159, "anchor_iou_baseline": 0.9924, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "t15hnxr3", "oid": 1, "rf": 513, "ta": 531, "anchor_iou": 0.0021, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 519, "ta": 531, "anchor_iou": 0.0021, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 598, "ta": 608, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 606, "ta": 621, "anchor_iou": 0.3949, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 621, "ta": 621, "anchor_iou": 0.3949, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 631, "ta": 649, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "t15hnxr3", "oid": 1, "rf": 642, "ta": 649, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 40, "ta": 52, "anchor_source": "pred", "anchor_area": 0.0318615, "anchor_iou_baseline": 0.9748, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "toff20or", "oid": 1, "rf": 104, "ta": 122, "anchor_source": "pred", "anchor_area": 0.00254292, "anchor_iou_baseline": 0.9459, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "toff20or", "oid": 1, "rf": 115, "ta": 122, "anchor_source": "pred", "anchor_area": 0.00254292, "anchor_iou_baseline": 0.9459, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "toff20or", "oid": 1, "rf": 136, "ta": 144, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 141, "ta": 144, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 157, "ta": 158, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 182, "ta": 200, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 187, "ta": 200, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 1, "rf": 197, "ta": 200, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "toff20or", "oid": 2, "rf": 227, "ta": 243, "anchor_source": "pred", "anchor_area": 0.02596692, "anchor_iou_baseline": 0.9763, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "toff20or", "oid": 2, "rf": 240, "ta": 255, "anchor_source": "pred", "anchor_area": 0.05788243, "anchor_iou_baseline": 0.9831, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "uggvrwfr", "oid": 1, "rf": 10, "ta": 16, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "uggvrwfr", "oid": 1, "rf": 44, "ta": 63, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vr10gy9y", "oid": 1, "rf": 67, "ta": 75, "anchor_source": "pred", "anchor_area": 0.00649595, "anchor_iou_baseline": 0.9596, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "vr10gy9y", "oid": 1, "rf": 83, "ta": 87, "anchor_source": "pred", "anchor_area": 0.00794657, "anchor_iou_baseline": 0.9484, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "vr10gy9y", "oid": 1, "rf": 98, "ta": 103, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vs4399qb", "oid": 1, "rf": 106, "ta": 115, "anchor_source": "pred", "anchor_area": 0.00141276, "anchor_iou_baseline": 0.8825, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "vs4399qb", "oid": 1, "rf": 203, "ta": 218, "anchor_source": "pred", "anchor_area": 0.00123372, "anchor_iou_baseline": 0.8992, "status": "repaired", "n_written": 16, "rev_len": 16}
+{"vid": "vs4399qb", "oid": 1, "rf": 281, "ta": 281, "anchor_source": "pred", "anchor_area": 0.00125326, "anchor_iou_baseline": 0.8466, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "vs4399qb", "oid": 1, "rf": 327, "ta": 337, "anchor_source": "pred", "anchor_area": 0.00095269, "anchor_iou_baseline": 0.8642, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "vs4399qb", "oid": 1, "rf": 362, "ta": 365, "anchor_source": "pred", "anchor_area": 0.00078885, "anchor_iou_baseline": 0.8261, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "vs4399qb", "oid": 1, "rf": 384, "ta": 389, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vs4399qb", "oid": 1, "rf": 432, "ta": 432, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vs4399qb", "oid": 1, "rf": 480, "ta": 486, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vs4399qb", "oid": 1, "rf": 497, "ta": 504, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vs4399qb", "oid": 1, "rf": 502, "ta": 504, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "vw1ncc20", "oid": 1, "rf": 82, "ta": 85, "anchor_source": "pred", "anchor_area": 0.01144531, "anchor_iou_baseline": 0.977, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "vw1ncc20", "oid": 2, "rf": 80, "ta": 87, "anchor_source": "pred", "anchor_area": 0.01027778, "anchor_iou_baseline": 0.968, "status": "repaired", "n_written": 8, "rev_len": 8}
+{"vid": "vw1ncc20", "oid": 3, "rf": 84, "ta": 96, "anchor_source": "pred", "anchor_area": 0.01184703, "anchor_iou_baseline": 0.9525, "status": "repaired", "n_written": 13, "rev_len": 13}
+{"vid": "vw1ncc20", "oid": 4, "rf": 79, "ta": 79, "anchor_source": "pred", "anchor_area": 0.00535542, "anchor_iou_baseline": 0.9722, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "vw1ncc20", "oid": 5, "rf": 78, "ta": 84, "anchor_source": "pred", "anchor_area": 0.0088532, "anchor_iou_baseline": 0.9687, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "vw1ncc20", "oid": 6, "rf": 77, "ta": 77, "anchor_source": "pred", "anchor_area": 0.00490596, "anchor_iou_baseline": 0.9692, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "vw1ncc20", "oid": 7, "rf": 77, "ta": 97, "anchor_source": "pred", "anchor_area": 0.0076577, "anchor_iou_baseline": 0.9735, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "vw1ncc20", "oid": 8, "rf": 77, "ta": 79, "anchor_source": "pred", "anchor_area": 0.00930363, "anchor_iou_baseline": 0.9565, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "vw1ncc20", "oid": 9, "rf": 76, "ta": 82, "anchor_source": "pred", "anchor_area": 0.00735966, "anchor_iou_baseline": 0.9742, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "vw1ncc20", "oid": 10, "rf": 76, "ta": 76, "anchor_source": "pred", "anchor_area": 0.01161796, "anchor_iou_baseline": 0.938, "status": "repaired", "n_written": 1, "rev_len": 1}
+{"vid": "vw1ncc20", "oid": 11, "rf": 76, "ta": 85, "anchor_source": "pred", "anchor_area": 0.00965085, "anchor_iou_baseline": 0.9714, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "vw1ncc20", "oid": 12, "rf": 77, "ta": 96, "anchor_source": "pred", "anchor_area": 0.00975116, "anchor_iou_baseline": 0.9609, "status": "repaired", "n_written": 20, "rev_len": 20}
+{"vid": "vw1ncc20", "oid": 13, "rf": 79, "ta": 99, "anchor_source": "pred", "anchor_area": 0.00699267, "anchor_iou_baseline": 0.9701, "status": "repaired", "n_written": 21, "rev_len": 21}
+{"vid": "vw1ncc20", "oid": 14, "rf": 80, "ta": 85, "anchor_source": "pred", "anchor_area": 0.00732784, "anchor_iou_baseline": 0.9851, "status": "repaired", "n_written": 6, "rev_len": 6}
+{"vid": "vw1ncc20", "oid": 15, "rf": 77, "ta": 80, "anchor_source": "pred", "anchor_area": 0.01345293, "anchor_iou_baseline": 0.9776, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "vw1ncc20", "oid": 16, "rf": 75, "ta": 85, "anchor_source": "pred", "anchor_area": 0.01022907, "anchor_iou_baseline": 0.9804, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "vw1ncc20", "oid": 17, "rf": 75, "ta": 81, "anchor_source": "pred", "anchor_area": 0.00763937, "anchor_iou_baseline": 0.9702, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "vw1ncc20", "oid": 18, "rf": 76, "ta": 79, "anchor_source": "pred", "anchor_area": 0.0070896, "anchor_iou_baseline": 0.9605, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "vw1ncc20", "oid": 19, "rf": 75, "ta": 77, "anchor_source": "pred", "anchor_area": 0.00739198, "anchor_iou_baseline": 0.9659, "status": "repaired", "n_written": 3, "rev_len": 3}
+{"vid": "vw1ncc20", "oid": 20, "rf": 78, "ta": 84, "anchor_source": "pred", "anchor_area": 0.01165075, "anchor_iou_baseline": 0.9548, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "w9mb9sv4", "oid": 1, "rf": 3, "ta": 3, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "w9mb9sv4", "oid": 1, "rf": 34, "ta": 51, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xakey307", "oid": 1, "rf": 23, "ta": 24, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xakey307", "oid": 1, "rf": 50, "ta": 59, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xakey307", "oid": 2, "rf": 25, "ta": 25, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xakey307", "oid": 3, "rf": 25, "ta": 44, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xgnhrifg", "oid": 1, "rf": 521, "ta": 528, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xgnhrifg", "oid": 1, "rf": 526, "ta": 528, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xgnhrifg", "oid": 1, "rf": 531, "ta": 548, "anchor_source": "pred", "anchor_area": 0.00059443, "anchor_iou_baseline": 0.855, "status": "repaired", "n_written": 18, "rev_len": 18}
+{"vid": "xgnhrifg", "oid": 1, "rf": 547, "ta": 548, "anchor_source": "pred", "anchor_area": 0.00059443, "anchor_iou_baseline": 0.855, "status": "repaired", "n_written": 2, "rev_len": 2}
+{"vid": "xgnhrifg", "oid": 1, "rf": 554, "ta": 564, "anchor_source": "pred", "anchor_area": 0.00044466, "anchor_iou_baseline": 0.8426, "status": "repaired", "n_written": 11, "rev_len": 11}
+{"vid": "xhf9p8vh", "oid": 1, "rf": 6, "ta": 12, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 121, "ta": 124, "anchor_source": "pred", "anchor_area": 0.00502845, "anchor_iou_baseline": 0.9689, "status": "repaired", "n_written": 4, "rev_len": 4}
+{"vid": "xrmsmmku", "oid": 1, "rf": 145, "ta": 161, "anchor_source": "pred", "anchor_area": 0.00725743, "anchor_iou_baseline": 0.9132, "status": "repaired", "n_written": 17, "rev_len": 17}
+{"vid": "xrmsmmku", "oid": 1, "rf": 179, "ta": 197, "anchor_source": "pred", "anchor_area": 0.00253183, "anchor_iou_baseline": 0.9357, "status": "repaired", "n_written": 19, "rev_len": 19}
+{"vid": "xrmsmmku", "oid": 1, "rf": 193, "ta": 204, "anchor_source": "pred", "anchor_area": 0.00690104, "anchor_iou_baseline": 0.9402, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "xrmsmmku", "oid": 1, "rf": 537, "ta": 555, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 578, "ta": 589, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 607, "ta": 622, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 614, "ta": 622, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 629, "ta": 648, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 660, "ta": 670, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 668, "ta": 684, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 720, "ta": 740, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 736, "ta": 749, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 756, "ta": 771, "anchor_iou": 0.0002, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xrmsmmku", "oid": 1, "rf": 762, "ta": 771, "anchor_iou": 0.0002, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "xzl5r5wi", "oid": 1, "rf": 29, "ta": 37, "anchor_source": "pred", "anchor_area": 0.00072266, "anchor_iou_baseline": 0.8835, "status": "repaired", "n_written": 9, "rev_len": 9}
+{"vid": "xzl5r5wi", "oid": 1, "rf": 61, "ta": 70, "anchor_source": "pred", "anchor_area": 0.00079753, "anchor_iou_baseline": 0.844, "status": "repaired", "n_written": 10, "rev_len": 10}
+{"vid": "xzl5r5wi", "oid": 1, "rf": 64, "ta": 70, "anchor_source": "pred", "anchor_area": 0.00079753, "anchor_iou_baseline": 0.844, "status": "repaired", "n_written": 7, "rev_len": 7}
+{"vid": "xzl5r5wi", "oid": 1, "rf": 66, "ta": 70, "anchor_source": "pred", "anchor_area": 0.00079753, "anchor_iou_baseline": 0.844, "status": "repaired", "n_written": 5, "rev_len": 5}
+{"vid": "zlxq5x54", "oid": 1, "rf": 6, "ta": 17, "anchor_source": "pred", "anchor_area": 0.00071132, "anchor_iou_baseline": 0.9598, "status": "repaired", "n_written": 12, "rev_len": 12}
+{"vid": "zpjsz5f5", "oid": 1, "rf": 42, "ta": 43, "anchor_iou": 0.0016, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}
+{"vid": "zpjsz5f5", "oid": 1, "rf": 81, "ta": 89, "anchor_iou": 0.0, "status": "skipped", "reason": "anchor_pred_iou_lt_threshold"}

@@ -1,0 +1,20 @@
+/tmp/v7/proposal_anchor_save.py:228: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  Image.fromarray((mask * 255).astype(np.uint8), mode="L").save(os.path.join(args.out_dir, fn))
+[10] 11.6s
+[20] 22.4s
+[30] 34.2s
+[40] 42.3s
+[50] 52.8s
+[60] 63.5s
+[70] 69.9s
+[80] 81.9s
+[90] 92.5s
+[100] 100.8s
+[110] 109.8s
+{
+ "n": 117,
+ "anchor_ge0.5": 0.0684,
+ "mean_iou": 0.0695,
+ "elapsed_s": 115.6
+}
+wrote /mnt/workspace/cv_group/cim/results/v7/proposals/proposal_anchors_first_s2dev.json

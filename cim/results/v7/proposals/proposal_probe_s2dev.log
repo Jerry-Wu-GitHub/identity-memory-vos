@@ -1,0 +1,71 @@
+[20/340] 21.5s
+[40/340] 39.7s
+[60/340] 56.8s
+[80/340] 72.8s
+[100/340] 91.3s
+[120/340] 104.7s
+[140/340] 127.1s
+[160/340] 144.2s
+[180/340] 167.0s
+[200/340] 189.0s
+[220/340] 207.4s
+[240/340] 220.4s
+[260/340] 242.3s
+[280/340] 260.1s
+[300/340] 281.0s
+[320/340] 305.3s
+[340/340] 326.9s
+{
+ "n": 340,
+ "last_iou_ncc_ge0.5": 0.0324,
+ "last_iou_ncc_n": 340,
+ "last_iou_ncc_mean": 0.0423,
+ "last_iou_mask_prompt_ge0.5": 0.1412,
+ "last_iou_mask_prompt_n": 340,
+ "last_iou_mask_prompt_mean": 0.1382,
+ "last_iou_point_bestpred_ge0.5": 0.1471,
+ "last_iou_point_bestpred_n": 340,
+ "last_iou_point_bestpred_mean": 0.1437,
+ "last_iou_point_any_ge0.5": 0.1765,
+ "last_iou_point_any_n": 340,
+ "last_iou_point_any_mean": 0.1715,
+ "first_iou_ncc_ge0.5": 0.0627,
+ "first_iou_ncc_n": 335,
+ "first_iou_ncc_mean": 0.0672,
+ "first_iou_mask_prompt_ge0.5": 0.1194,
+ "first_iou_mask_prompt_n": 335,
+ "first_iou_mask_prompt_mean": 0.1144,
+ "first_iou_point_bestpred_ge0.5": 0.1194,
+ "first_iou_point_bestpred_n": 335,
+ "first_iou_point_bestpred_mean": 0.1157,
+ "first_iou_point_any_ge0.5": 0.1552,
+ "first_iou_point_any_n": 335,
+ "first_iou_point_any_mean": 0.1498,
+ "oracle_best_iou_ncc_ge0.5": 0.0765,
+ "oracle_best_iou_ncc_mean": 0.0898,
+ "oracle_best_iou_mask_prompt_ge0.5": 0.2088,
+ "oracle_best_iou_mask_prompt_mean": 0.2023,
+ "oracle_best_iou_point_any_ge0.5": 0.2618,
+ "oracle_best_iou_point_any_mean": 0.2505,
+ "baseline_anchor_ge0.5": 0.6559,
+ "baseline_anchor_mean": 0.6018,
+ "weak_baseline_n": 117,
+ "strong_baseline_n": 223,
+ "weak_oraclebest_iou_ncc_ge0.5": 0.0085,
+ "weak_oraclebest_iou_ncc_mean": 0.0249,
+ "weak_oraclebest_iou_mask_prompt_ge0.5": 0.094,
+ "weak_oraclebest_iou_mask_prompt_mean": 0.0916,
+ "weak_oraclebest_iou_point_bestpred_ge0.5": 0.0855,
+ "weak_oraclebest_iou_point_bestpred_mean": 0.0915,
+ "weak_oraclebest_iou_point_any_ge0.5": 0.1197,
+ "weak_oraclebest_iou_point_any_mean": 0.1261,
+ "strong_oraclebest_iou_ncc_ge0.5": 0.1121,
+ "strong_oraclebest_iou_ncc_mean": 0.1238,
+ "strong_oraclebest_iou_mask_prompt_ge0.5": 0.2691,
+ "strong_oraclebest_iou_mask_prompt_mean": 0.2603,
+ "strong_oraclebest_iou_point_bestpred_ge0.5": 0.2646,
+ "strong_oraclebest_iou_point_bestpred_mean": 0.2563,
+ "strong_oraclebest_iou_point_any_ge0.5": 0.3363,
+ "strong_oraclebest_iou_point_any_mean": 0.3158
+}
+wrote /mnt/workspace/cv_group/cim/results/v7/proposals/proposal_probe_s2dev.json elapsed 327.0

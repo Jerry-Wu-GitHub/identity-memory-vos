@@ -1,0 +1,30 @@
+{
+  "overall": {
+    "name": "self_anchor_s2dev",
+    "num_videos": 100,
+    "num_objects": 218,
+    "total_frames": 13481,
+    "object_level": {
+      "J": 0.8072014295974722,
+      "F_new": 0.8404910606872776,
+      "J&F_new": 0.8238462451423749,
+      "disappear_J&F_new": 0.8830874657126164,
+      "reappear_J&F_new": 0.571301064171819,
+      "n_disappear_objs": 163,
+      "n_reappear_objs": 157,
+      "id_switch_rate": 0.0
+    },
+    "video_level": {
+      "J&F_new": 0.7267831137726104,
+      "J&F_new_median": 0.8047349232296346,
+      "J&F_new_std": 0.23505462683931957,
+      "J&F_new_p10": 0.3565813231732633,
+      "J&F_new_p25": 0.5737288282107451,
+      "J&F_new_p75": 0.9220328952575296,
+      "J&F_new_p90": 0.9670941264639279,
+      "win_videos_multiobj": 28,
+      "id_switch_video_rate": 0.0,
+      "id_switch_frame_rate": 0.0
+    }
+  }
+}

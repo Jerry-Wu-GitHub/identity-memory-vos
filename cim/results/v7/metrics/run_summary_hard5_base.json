@@ -1,0 +1,10 @@
+{
+  "tag": "hard5_base",
+  "videos": 5,
+  "evaluated": 5,
+  "failed": 0,
+  "id_switch": false,
+  "pred_root": "/tmp/v4/a3_s2dev",
+  "wall_seconds": 47.19651770591736,
+  "timestamp": "2026-12-14 19:02:25"
+}
