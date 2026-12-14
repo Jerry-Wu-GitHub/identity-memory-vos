@@ -1,0 +1,508 @@
+[
+ {
+  "vid": "0zp43ehc",
+  "frame": 29,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 31,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.1271551724137931,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 56,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.0028208744710860366,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.01041841707276088,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.01041841707276088,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 71,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 151,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 226,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 230,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.7264429530201342,
+   "correct": true
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0001757709509208445,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 239,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.8737067427755976,
+   "correct": true
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.46887550200803213,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.46887550200803213,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 241,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.023278949462793474,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.4826224328593997,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.4826224328593997,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.4826224328593997,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 246,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.6612123974475843,
+   "correct": true
+  },
+  "dino_chain": {
+   "iou": 0.6503428011753183,
+   "correct": true
+  },
+  "dino_p_chain": {
+   "iou": 0.6503428011753183,
+   "correct": true
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.6503428011753183,
+   "correct": true
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 249,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.8306165839829908,
+   "correct": true
+  },
+  "dino_chain": {
+   "iou": 0.00015721387075522548,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "0zp43ehc",
+  "frame": 251,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.9374605180037903,
+   "correct": true
+  },
+  "dino_p_chain": {
+   "iou": 0.9395778418030609,
+   "correct": true
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.9395778418030609,
+   "correct": true
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 157,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 5.1656323102921535e-05,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 160,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.4451196353968857,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.4451196353968857,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 164,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 7.736943907156673e-05,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 7.736943907156673e-05,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 7.736943907156673e-05,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 198,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0010788594913948113,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 204,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.03961352657004831,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 214,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "3k6x255n",
+  "frame": 485,
+  "obj": 1,
+  "ceiling": true,
+  "p_t": {
+   "iou": 0.7121436666376079,
+   "correct": true
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.7578278343770446,
+   "correct": true
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.7578278343770446,
+   "correct": true
+  }
+ },
+ {
+  "vid": "5s7d1x2b",
+  "frame": 11,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "e3dcd186",
+  "frame": 101,
+  "obj": 6,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0025899977640307073,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "e3dcd186",
+  "frame": 104,
+  "obj": 7,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.0,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ },
+ {
+  "vid": "zlxq5x54",
+  "frame": 6,
+  "obj": 1,
+  "ceiling": false,
+  "p_t": {
+   "iou": 0.05539070227497527,
+   "correct": false
+  },
+  "dino_chain": {
+   "iou": 0.26902173913043476,
+   "correct": false
+  },
+  "dino_p_chain": {
+   "iou": 0.26902173913043476,
+   "correct": false
+  },
+  "dino_p_iou_chain": {
+   "iou": 0.0,
+   "correct": false
+  }
+ }
+]
