@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CV Group v8 Final Gallery — 复杂场景视频目标分割</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; margin: 0; background: #f5f6f8; color: #1c2430; }
+  header { background: #16263c; color: #fff; padding: 28px 32px; }
+  header h1 { margin: 0 0 8px; font-size: 24px; }
+  header p { margin: 4px 0; color: #c8d4e3; font-size: 14px; line-height: 1.6; }
+  nav { background: #fff; border-bottom: 1px solid #dde3ea; padding: 10px 32px; position: sticky; top: 0; z-index: 10; }
+  nav a { margin-right: 18px; color: #1a5fb4; text-decoration: none; font-size: 14px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 60px; }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 19px; border-left: 5px solid #1a5fb4; padding-left: 10px; margin: 26px 0 14px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .deploy { background: #e3f2fd; color: #0d47a1; }
+  .oracle { background: #fff3e0; color: #b23c00; }
+  .fail { background: #fdecea; color: #b71c1c; }
+  .metric { font-family: Consolas, monospace; background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+  .note { color: #55606e; font-size: 13px; line-height: 1.7; }
+  .warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px 14px; margin: 12px 0; font-size: 13.5px; line-height: 1.7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+  img { max-width: 100%; border: 1px solid #e0e5ec; border-radius: 4px; background: #fff; display: block; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid #dde3ea; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef2f7; }
+  code { font-family: Consolas, monospace; font-size: 12.5px; background: #eef2f7; padding: 1px 4px; border-radius: 3px; }
+  footer { color: #6b7685; font-size: 12.5px; padding: 20px 32px 40px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>复杂场景视频目标分割：八轮研究最终定性 Gallery（v8）</h1>
+  <p>MOSEv2 / SAM2.1 + RCMS｜CIM → TrustGate → VeriMem → TRACE → VERITAS → BRIDGE｜最终最佳官方 valid：<b>control 54.40（submission 1104053）</b></p>
+  <p>红色/橙色标注为 <b>ORACLE DIAGNOSTIC</b>（使用 GT 的诊断上限，非可部署方法）；蓝色为可部署推理结果。所有数字与 <code>cim/results/v8/summary/key_tables.md</code> 一致。</p>
+</header>
+<nav>
+  <a href="#overview">总览与定量</a>
+  <a href="#pos">典型正例</a>
+  <a href="#trustgate">TrustGate 门控</a>
+  <a href="#reappear">长期消失/重现诊断</a>
+  <a href="#failure">失败分析与边界</a>
+  <a href="#links">索引</a>
+</nav>
+<main>
+
+<section id="overview">
+  <h2>一、总览与定量结果</h2>
+  <div class="card">
+    <h3>方法框架（CIM）</h3>
+    <p class="note">首帧目标正原型 + 网格/AMG 负原型；默认身份证据不足时在运动窗口局部重检测；通过存在性、正负 margin、面积、运动与增益门控后切换，并把旧 mask 写入负记忆。</p>
+    <img src="../report_figs/fig0_method.png" alt="CIM method framework">
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>官方 valid 提交轨迹</h3>
+      <p class="note">7 次提交中最佳为 control <span class="metric">54.40</span>；baseline 重跑 <span class="metric">54.35</span>。CIM（53.58）、TrustGate（54.07）、v3（54.28）均未超过 control；第8轮不再提交。</p>
+      <img src="fig_v8_valid_trajectory.png" alt="Valid trajectory">
+    </div>
+    <div class="card">
+      <h3>Oracle 上限 vs 可部署变体（S2 dev）</h3>
+      <p class="note"><span class="tag oracle">ORACLE</span> per-object 82.64（+10.55）；delayed anchor 77.57（+5.47）；<span class="tag deploy">DEPLOYABLE</span> self-anchor 72.68（+0.59，约 11% oracle）；A6 71.60（−0.49）；A7 71.08（−1.01）。</p>
+      <img src="fig_v8_oracle_vs_deployable.png" alt="Oracle vs deployable">
+    </div>
+    <div class="card">
+      <h3>候选生成 vs 选择/锚点瓶颈</h3>
+      <p class="note">no-GT 候选天花板 <span class="metric">62.6%</span>，但选择/锚点精度停留在 6.84–30.4%；GT-dedup 64.5% 是泄漏（不可部署）。</p>
+      <img src="fig_v8_bottleneck.png" alt="Bottleneck">
+    </div>
+    <div class="card">
+      <h3>唯一 655 视频合并（B0 / CIM / TrustGate）</h3>
+      <table>
+        <tr><th>指标</th><th>数值</th></tr>
+        <tr><td>B0</td><td>67.261</td></tr>
+        <tr><td>CIM v1</td><td>67.156（−0.105 vs B0）</td></tr>
+        <tr><td>TrustGate</td><td><b>67.318</b>（+0.057 vs B0；+0.162 vs CIM）</td></tr>
+        <tr><td>flags / 规则复核</td><td>82 / 655 条全部符合 p≥0.55 或 (p≥0.50 且 empty&gt;0.5)</td></tr>
+      </table>
+      <p class="note">收益高度重尾：<span class="metric">&lt;10% 桶 +0.47~+0.49</span>，<span class="metric">[50,70) 桶 CIM −0.46 → Gate 0.00</span>。</p>
+      <img src="../v2_demo/buckets.png" alt="Bootstrap buckets">
+    </div>
+  </div>
+</section>
+
+<section id="pos">
+  <h2>二、典型正例：灾难 ID-switch 恢复</h2>
+  <div class="card">
+    <span class="tag deploy">DEPLOYABLE · CIM v1 gate2</span>
+    <h3>36cc4055（越野摩托群，目标约 212 px）</h3>
+    <p class="note">B0 第 5–49 帧几乎全空，J&amp;F <span class="metric">1.25</span>；CIM 第 20 帧经竞争感知局部重检测恢复，第 25–26 帧 IoU 0.49/0.63，J&amp;F <span class="metric">16.44（+15.19）</span>。消融：去掉负原型后所有切换被拒，增益完全消失。</p>
+    <div class="grid">
+      <div><img src="../report_figs/fig3_recovery_36cc4055.png" alt="36cc three panel"><p class="note">三联帧：GT | baseline | CIM</p></div>
+      <div><img src="../report_figs/fig4_timeline_36cc4055.png" alt="36cc timeline"><p class="note">redetect 时间线：6 次触发，仅 1 次被接受；门控在工作。</p></div>
+    </div>
+    <img src="../v2_demo/36cc_compare.gif" alt="36cc compare gif">
+    <p class="note">GIF：左 baseline / 右 CIM（绿）。</p>
+  </div>
+  <div class="card">
+    <span class="tag deploy">DEPLOYABLE · CIM v1 gate2</span>
+    <h3>2bc0bba4（猴群，rand200，单目标）</h3>
+    <p class="note">B0 从 f5 起丢失（IoU≈0.01–0.05），J&amp;F <span class="metric">30.04</span>；CIM 在 f4 切换后恢复至 IoU 0.61–0.86，J&amp;F <span class="metric">50.43（+20.39）</span>。代价：f32/f46 仍出现两次错误切换，说明恢复与误切换共用同一门控。</p>
+    <div class="grid">
+      <div><img src="../report_figs/fig12_2bc0bba4_three.png" alt="2bc0 three panel"><p class="note">三联帧：GT | baseline | CIM（f0/9/13/18/25/32）</p></div>
+      <div><img src="../v2_demo/2bc0_three.png" alt="2bc0 v2 three panel"><p class="note">TrustGate 对比三联帧</p></div>
+    </div>
+    <img src="../report_figs/fig13_2bc0bba4_compare.gif" alt="2bc0 compare gif">
+    <p class="note">GIF：左右对比动画（左 base / 右 CIM 绿）。</p>
+  </div>
+  <div class="card">
+    <h3>逐视频 ΔJ&amp;F 分布（收益重尾）</h3>
+    <img src="../report_figs/fig7_delta_dev60_gate2.png" alt="dev60 delta">
+    <img src="../report_figs/fig11_rand200_delta.png" alt="rand200 delta">
+    <p class="note">dev60：56/60 完全不变；rand200：185/200 完全不变，均值为 +0.07，大赢 36cc / 2bc0 主导，大输多为极小目标误切换。</p>
+  </div>
+</section>
+
+<section id="trustgate">
+  <h2>三、TrustGate：视频级失败门控（止损）</h2>
+  <div class="card">
+    <span class="tag deploy">DEPLOYABLE · TrustGate</span>
+    <p class="note">IVer 逐帧默认分聚合为 8 维视频特征，logistic 失败检测器；只对判定失败视频启用 CIM。规则：p≥0.55 或（p≥0.50 且 empty_rate&gt;0.5），在 655 条合并记录上复核一致率 <span class="metric">655/655</span>。</p>
+    <img src="fig_v8_gate_decisions.png" alt="TrustGate decisions">
+    <div class="grid">
+      <div><img src="../v2_demo/qhykjzwc_three.png" alt="qhy no flag"><p class="note">qhykjzwc：CIM 66.28→44.72（−21.56）；TrustGate p=0.205 未标记，输出=B0。</p></div>
+      <div><img src="../v2_demo/w17yj4f5_three.png" alt="w17 no flag"><p class="note">w17yj4f5：CIM 76.29→64.89（−11.39）；TrustGate p=0.127 未标记，输出=B0。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reappear">
+  <h2>四、长期消失/重现：oracle 上限与可部署差距（诊断）</h2>
+  <div class="warn">
+    <b>口径警告：</b>本节的 delayed-anchor（E2）使用 GT mask 注入，标注为 <b>ORACLE DIAGNOSTIC</b>，只为量化上限，不能作为可部署方法结果；self-anchor（E3）为可部署诊断，仅保留约 11% oracle 增益。
+  </div>
+  <div class="card">
+    <h3>E1：baseline 后程自恢复</h3>
+    <img src="fig_v8_future_recovery.png" alt="future recovery">
+    <p class="note">S2 dev 340 个重现事件中重现帧 IoU&lt;0.1 的 180 个失败事件：5/10/20 帧内恢复 50（27.8%）/63（35.0%）/68（37.8%）；hard5 7/15（46.7%）。</p>
+  </div>
+  <div class="card">
+    <span class="tag oracle">ORACLE DIAGNOSTIC · E2</span>
+    <h3>延迟锚点 oracle：强上限</h3>
+    <table>
+      <tr><th>集合 / 口径</th><th>J&amp;F</th><th>reappear</th><th>disappear</th><th>胜/负/平</th></tr>
+      <tr><td>S2 dev video</td><td>72.09 → <b>77.57（+5.47）</b></td><td>45.74 → <b>62.59（+16.85）</b></td><td>83.44 → 83.76</td><td>90/8/2（无&gt;2pt 跌幅）</td></tr>
+      <tr><td>S2 dev object</td><td>82.07 → 84.90（+2.83）</td><td>56.01 → 68.05（+12.04）</td><td>—</td><td>—</td></tr>
+      <tr><td>hard5 video</td><td>59.51 → 60.60（+1.09）</td><td>34.90 → 44.85</td><td>69.03 → 65.81（−3.21）</td><td>4/1/0</td></tr>
+    </table>
+    <p class="note">最好视频：l0ek62ei +36.43、uggvrwfr +27.46、czo7tdq5 +27.23、1wga7gtu +27.14、49s7f9p4 +25.46；最差 xzl5r5wi −1.77。</p>
+  </div>
+  <div class="card">
+    <span class="tag deploy">DEPLOYABLE DIAGNOSTIC · E3 self-anchor</span>
+    <h3>baseline 自锚点：只保留约 11% oracle 增益</h3>
+    <table>
+      <tr><th>集合 / 口径</th><th>J&amp;F</th><th>reappear</th><th>disappear</th><th>胜/负/平</th></tr>
+      <tr><td>S2 dev video</td><td>72.09 → <b>72.68（+0.59）</b></td><td>45.74 → 47.50（+1.76）</td><td>83.44 → 83.28（−0.16）</td><td>45/22/33</td></tr>
+      <tr><td>S2 dev object</td><td>82.07 → 82.38（+0.31）</td><td>56.01 → 57.13（+1.12）</td><td>—</td><td>—</td></tr>
+      <tr><td>hard5 video</td><td>59.51 → 59.63（+0.12）</td><td>34.90 → 34.45（−0.45）</td><td>69.03 → 66.65（<b>−2.38</b>）</td><td>2/2/1</td></tr>
+    </table>
+    <p class="note">223 repaired / 117 skipped；hard5 disappear −2.38 说明反向修复缺少缺席守卫会在真实缺席段产生幻觉。</p>
+  </div>
+  <div class="card">
+    <span class="tag fail">FAILURE · E4a</span>
+    <h3>身份条件化模板提案：weak 事件锚点精度仅 6.84%</h3>
+    <img src="fig_v8_anchor_quality.png" alt="anchor quality">
+    <p class="note">340 事件中 baseline anchor IoU≥0.5 为 223/340（65.59%）；weak 事件 117 个。可部署提案锚点 IoU≥0.5 仅 <span class="metric">8/117（6.84%）</span>，mean IoU 0.0695；oracle-best 提案上限也仅 mask prompt 9.4%、point any 12.0%；D4 门槛 0.70 未通过。pred_mask≥0.8 的 59 个提案中仅 8 个 good。</p>
+  </div>
+</section>
+
+<section id="failure">
+  <h2>五、失败分析与边界</h2>
+  <div class="card">
+    <span class="tag fail">FAILURE · 非空 ≠ 身份正确</span>
+    <h3>f415f9ad（兔群）</h3>
+    <img src="../report_figs/fig6_f415f9ad_empty_vs_identity.png" alt="f415 failure">
+    <p class="note">CIM 将空预测率 0.98→0.18，但除 f2 外多数非空 mask 与 GT IoU≈0；J&amp;F 仅 1.60→3.17。存在性被救回，身份未恢复。</p>
+  </div>
+  <div class="card">
+    <span class="tag fail">FAILURE · 极小目标 + 遮挡</span>
+    <h3>4sjypulp（薯条，约 0.4% 面积 + 手遮挡）</h3>
+    <img src="../report_figs/fig5_failure_4sjypulp.png" alt="4sjypulp failure">
+    <p class="note">1/16 特征上目标不足 1–2 格，门控/相关峰不可靠；gate2 收紧门控后与 baseline 完全一致。这类极小目标占 S2 dev 重现事件的 76.8%（面积 &lt;0.5%）。</p>
+  </div>
+  <div class="card">
+    <h3>最终定位（一页总览）</h3>
+    <img src="../report_figs/fig14_results_overview.png" alt="results overview">
+    <p class="note">CIM + TrustGate 是“灾难 ID-switch 的安全重尾恢复系统”，不是普适提分器；长期消失/重现的剩余差距在极小目标/同类干扰物下的身份信息不足。第8轮停止方法优化，转入报告/展示/复现交付。</p>
+  </div>
+</section>
+
+<section id="links">
+  <h2>六、文件与数据索引</h2>
+  <div class="card">
+    <table>
+      <tr><th>内容</th><th>路径</th></tr>
+      <tr><td>最终报告</td><td><code>round8_research_report.md</code></td></tr>
+      <tr><td>计划/冻结/复现/审计</td><td><code>verimem_plan_v8.md</code>、<code>method_freeze_v8.md</code>、<code>v8_repro.md</code>、<code>round8_audit.md</code></td></tr>
+      <tr><td>Canonical 结果</td><td><code>cim/results/v8/summary/canonical_summary.json</code>、<code>key_tables.md</code>、<code>asset_hashes.json</code></td></tr>
+      <tr><td>本 gallery 图注</td><td><code>cim/viz/v8_final/captions.md</code></td></tr>
+      <tr><td>第1/2轮原始 gallery</td><td><code>../report_figs/gallery.html</code>、<code>../v2_demo/gallery.html</code></td></tr>
+    </table>
+    <p class="note">最终最佳官方 valid：control <b>54.40（submission 1104053）</b>；baseline 54.35（1102402）；不再提交新的 valid 包。</p>
+  </div>
+</section>
+
+</main>
+<footer>CV Group · 复杂场景视频目标分割 · v8 final delivery gallery · all numbers audited against canonical_summary.json</footer>
+</body>
+</html>

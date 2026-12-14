@@ -1,0 +1,83 @@
+{
+  "created": "2026-12-14",
+  "overall_pass": true,
+  "checks": [
+    {
+      "name": "required_files",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "count": 25
+      }
+    },
+    {
+      "name": "control_sha256",
+      "ok": true,
+      "detail": {
+        "expected": "533bb42d685d76d0cca251323bb26cce0a7404d7b78c731bc709e75185a1b465",
+        "got": "533bb42d685d76d0cca251323bb26cce0a7404d7b78c731bc709e75185a1b465",
+        "bytes": 76869304
+      }
+    },
+    {
+      "name": "v3_zip_hashes",
+      "ok": true,
+      "detail": {
+        "cim/results/v3/valid433_v3.zip": "a9ab6d4bf4eded049ab38dabab135167bf7dd08b21a0d72a74857df1f44aa19a",
+        "cim/results/v3/valid433_v3_t070.zip": "24a6fdaee20c4adbf6a78f52a31fdb6f7df0e42a71aecdba38a5cb6b50069f55"
+      }
+    },
+    {
+      "name": "canonical_audit_passed",
+      "ok": true,
+      "detail": {
+        "n_checks": 15
+      }
+    },
+    {
+      "name": "report_rubric_sections",
+      "ok": true,
+      "detail": {
+        "方案介绍": true,
+        "定性结果": true,
+        "定量结果": true,
+        "实验设备": true,
+        "成员分工": true
+      }
+    },
+    {
+      "name": "report_key_numbers",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "checked": 21
+      }
+    },
+    {
+      "name": "doc_links_exist",
+      "ok": true,
+      "detail": {
+        "n_checked": 274,
+        "broken": []
+      }
+    },
+    {
+      "name": "gallery_assets_exist",
+      "ok": true,
+      "detail": {
+        "n_assets": 21,
+        "missing": []
+      }
+    },
+    {
+      "name": "no_todo_markers",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "notes": [
+    "v6 raw candidate JSONL are remote-only; v6 numbers in canonical_summary.json are report-sourced and labeled.",
+    "TrustGate final official id 1102394 per reports/submission log; local cim/submissions/records/submit_1102351.json is an earlier Submitting-stage record.",
+    "Round 8 performed no new inference/training/valid submission; only static result recomputation, figures, docs, audit."
+  ]
+}
